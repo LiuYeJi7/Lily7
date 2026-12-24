@@ -959,3 +959,45 @@ select,
     opacity: 1;
   }
 }
+/* Asegura que los SVG siempre respeten su proporción */
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+/* --- AJUSTE PARA CELULARES (pantallas de hasta 768px) --- */
+@media (max-width: 768px) {
+    /* Permite desplazarse vertical u horizontalmente si algo sobresale */
+    html, body {
+        overflow-x: auto;
+        overflow-y: auto;
+        touch-action: pan-x pan-y pinch-zoom;
+    }
+
+    /* Ajusta las escenas y la casita para que entren COMPLETAS en el celular */
+    .bg-scene svg,
+    .scene-container svg {
+        width: 100%;
+        height: auto;
+        min-height: unset;
+        max-height: 100vh;
+    }
+
+    /* Si quieres poder deslizar hacia los lados para ver todo grande en celular */
+    .scrollable-scene {
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        width: 100vw;
+    }
+
+    .scrollable-scene svg {
+        width: 900px; /* Mantiene el tamaño cómodo para tocar los mensajes */
+        height: auto;
+    }
+
+    /* Hace los botones/anillos de mensajes más fáciles de tocar con el dedo */
+    .hotspot-ring {
+        r: 30;
+    }
+}
