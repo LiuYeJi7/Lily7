@@ -398,18 +398,20 @@
   // =========================================================
   const bgCanvas = document.getElementById("bg-canvas");
   const bgCtx = bgCanvas.getContext("2d");
-  const snowCanvas = document.getElementById("login-snow-canvas");
+  const snowCanvas = document.getElementById("snow-canvas");
   const sCtx = snowCanvas.getContext("2d");
   const confCanvas = document.getElementById("confetti-canvas");
   const confCtx = confCanvas.getContext("2d");
   const spCanvas = document.getElementById("sparkle-canvas");
   const spCtx = spCanvas.getContext("2d");
 
+  // Sube este número si quieres que la nieve caiga más rápido
+  const VELOCIDAD_NIEVE = 1.3;
+
   let w = 0,
     h = 0,
     tick = 0;
   let stars = [],
-    bgSnow = [],
     embers = [],
     loginFlakes = [],
     snowPile = [],
@@ -432,13 +434,6 @@
       y: Math.random() * h * 0.72,
       r: Math.random() * 1.5 + 0.4,
       p: Math.random() * 6,
-    }));
-    bgSnow = Array.from({ length: 95 }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: Math.random() * 2.4 + 0.8,
-      vy: Math.random() * 1.1 + 0.4,
-      vx: (Math.random() - 0.5) * 0.4,
     }));
     embers = Array.from({ length: 28 }, () => ({
       x: w * 0.5 + (Math.random() - 0.5) * 260,
@@ -545,22 +540,11 @@
         bgCtx.fillStyle = grad;
         bgCtx.fill();
       }
-      bgSnow.forEach((f) => {
-        f.y += f.vy * dt;
-        f.x += f.vx * dt;
-        if (f.y > h) {
-          f.y = -4;
-          f.x = Math.random() * w;
-        }
-        bgCtx.beginPath();
-        bgCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        bgCtx.fillStyle = "rgba(255,255,255,0.75)";
-        bgCtx.fill();
-      });
     }
 
-    // Nieve que se acumula en la pantalla de login
-    if (!loginOverlay.classList.contains("hidden")) {
+    // Nieve que cae y se acumula (en la entrada y en la casa)
+    if (interiorModal.classList.contains("hidden")) {
+      const paso = dt * VELOCIDAD_NIEVE;
       sCtx.clearRect(0, 0, w, h);
       sCtx.beginPath();
       sCtx.moveTo(0, h);
@@ -568,12 +552,14 @@
         sCtx.lineTo(i * 4, h - snowPile[i]);
       sCtx.lineTo(w, h);
       sCtx.closePath();
-      sCtx.fillStyle = "rgba(241, 245, 249, 0.9)";
+      sCtx.fillStyle = "rgba(241, 245, 249, 0.92)";
       sCtx.fill();
 
+      // Todos los copos se pintan de una sola vez: mucho más liviano
+      sCtx.beginPath();
       loginFlakes.forEach((f) => {
-        f.y += f.vy * dt;
-        f.x += (f.vx + Math.sin(f.y * 0.015) * 0.22) * dt;
+        f.y += f.vy * paso;
+        f.x += (f.vx + Math.sin(f.y * 0.015) * 0.22) * paso;
         if (f.x > w) f.x = 0;
         if (f.x < 0) f.x = w;
         const col = Math.max(
@@ -581,7 +567,7 @@
           Math.min(snowPile.length - 1, Math.floor(f.x / 4)),
         );
         if (f.y + f.r >= h - snowPile[col]) {
-          if (snowPile[col] < 70) {
+          if (snowPile[col] < (w < 900 ? 35 : 70)) {
             snowPile[col] += 0.45;
             if (col > 0) snowPile[col - 1] += 0.22;
             if (col < snowPile.length - 1) snowPile[col + 1] += 0.22;
@@ -589,11 +575,11 @@
           f.y = -6;
           f.x = Math.random() * w;
         }
-        sCtx.beginPath();
+        sCtx.moveTo(f.x + f.r, f.y);
         sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        sCtx.fillStyle = `rgba(255,255,255,${f.a})`;
-        sCtx.fill();
       });
+      sCtx.fillStyle = "rgba(255,255,255,0.82)";
+      sCtx.fill();
     }
 
     // Animación del confeti
