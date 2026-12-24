@@ -14,7 +14,7 @@
     />
 
     <!-- Hoja de estilos separada -->
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=2" />
   </head>
   <body>
     <!-- =========================================================
@@ -709,7 +709,7 @@
                 opacity="0.75"
                 pointer-events="none"
               />
-              <g id="lightsGroup" filter="url(#glow)" pointer-events="none"></g>
+              <g id="lightsGroup" pointer-events="none"></g>
               <g id="ornamentsGroup" pointer-events="none"></g>
               <g transform="translate(200, 62)">
                 <polygon
@@ -1716,6 +1716,7 @@
           </div>
         </header>
 
+        <div id="interior-scroll" class="interior-scroll">
         <svg
           viewBox="0 0 1200 680"
           class="interior-svg"
@@ -4178,6 +4179,8 @@
             <circle class="hotspot-ring" cx="28" cy="28" r="22" />
           </g>
         </svg>
+        </div>
+        <p class="swipe-hint">👈 Desliza para ver toda la casa 👉</p>
       </div>
     </div>
 
@@ -4199,6 +4202,6 @@
     </div>
 
     <!-- Lógica JavaScript separada -->
-    <script src="app.js"></script>
+    <script src="app.js?v=2"></script>
   </body>
 </html>
