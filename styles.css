@@ -959,53 +959,84 @@ select,
     opacity: 1;
   }
 }
-/* Asegura que los SVG siempre respeten su proporción */
-svg {
+
+/* =========================================================
+   RENDIMIENTO: sin desenfoques ni filtros animados encima de la nieve
+   ========================================================= */
+.login-overlay,
+.glass-card,
+.tree-mini-bar,
+.glass-panel {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.glass-card { background: rgba(12, 18, 38, 0.82); }
+.glass-panel,
+.music-card { background: rgba(12, 18, 38, 0.74); }
+.tree-svg { filter: none; }
+.light-soft,
+.bulb { animation-name: twinkleLight; }
+@keyframes twinkleLight {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.star-glow {
+  animation-name: starTwinkle;
+  filter: drop-shadow(0 0 10px #ffd700);
+}
+@keyframes starTwinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+/* =========================================================
+   INTERIOR EN CELULARES: la sala completa, deslizando hacia los lados
+   ========================================================= */
+.interior-scroll {
+  width: 100%;
+  height: 100%;
+}
+.swipe-hint { display: none; }
+
+@media (max-width: 900px), (max-height: 500px) {
+  .interior-overlay { padding: 8px; }
+  .interior-room {
+    display: flex;
+    flex-direction: column;
+    height: min(88vh, 660px);
+    height: min(88dvh, 660px);
+  }
+  /* La barra de botones ya no tapa los objetos */
+  .interior-top {
+    position: static;
+    padding: 8px;
+    justify-content: center;
+  }
+  .interior-scroll {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+  .interior-svg {
+    flex: none;
+    height: 100%;
+    width: auto;
+    aspect-ratio: 1200 / 680;
+    margin: 0 auto;
+  }
+  .swipe-hint {
     display: block;
-    max-width: 100%;
+    padding: 7px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--gold-light);
+  }
 }
-
-/* --- AJUSTE PARA CELULARES (pantallas de hasta 768px) --- */
-@media (max-width: 768px) {
-    /* Permite desplazarse vertical u horizontalmente si algo sobresale */
-    html, body {
-        overflow-x: auto;
-        overflow-y: auto;
-        touch-action: pan-x pan-y pinch-zoom;
-    }
-
-    /* Ajusta las escenas y la casita para que entren COMPLETAS en el celular */
-    .bg-scene svg,
-    .scene-container svg {
-        width: 100%;
-        height: auto;
-        min-height: unset;
-        max-height: 100vh;
-    }
-
-    /* Si quieres poder deslizar hacia los lados para ver todo grande en celular */
-    .scrollable-scene {
-        overflow-x: auto;
-        overflow-y: hidden;
-        -webkit-overflow-scrolling: touch;
-        width: 100vw;
-    }
-
-    .scrollable-scene svg {
-        width: 900px; /* Mantiene el tamaño cómodo para tocar los mensajes */
-        height: auto;
-    }
-
-    /* Hace los botones/anillos de mensajes más fáciles de tocar con el dedo */
-    .hotspot-ring {
-        r: 30;
-    }
-}
-.snow-pile-grow,
-.snowflake,
-.steam-wisp,
-.flame-anim,
-.fire-glow {
-    will-change: transform, opacity;
-    transform: translateZ(0);
+/* Con el celular acostado la sala ya cabe completa */
+@media (orientation: landscape) {
+  .swipe-hint { display: none; }
 }
