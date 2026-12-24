@@ -1,0 +1,961 @@
+/* =========================================================
+   RESET GLOBAL Y VARIABLES DE COLOR / CURSOR NAVIDEÑO
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --gold: #fbbf24;
+  --gold-light: #fef3c7;
+  --red-main: #dc2626;
+  --red-dark: #991b1b;
+  --glass-bg: rgba(12, 18, 38, 0.56);
+  --glass-border: rgba(251, 191, 36, 0.38);
+
+  /* Cursor personalizado de bastón de caramelo con estrella */
+  --cursor-default:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><line x1='8' y1='8' x2='27' y2='27' stroke='%23dc2626' stroke-width='5' stroke-linecap='round'/><line x1='8' y1='8' x2='27' y2='27' stroke='%23ffffff' stroke-width='2.2' stroke-dasharray='3.5 3.5' stroke-linecap='round'/><polygon points='8,1 10.1,5.6 15,6.2 11.4,9.6 12.3,14.5 8,12 3.7,14.5 4.6,9.6 1,6.2 5.9,5.6' fill='%23fde047' stroke='%23b45309' stroke-width='0.9'/></svg>")
+      6 6,
+    auto;
+  --cursor-pointer:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'><circle cx='12' cy='12' r='10' fill='%23fde047' opacity='0.35'/><polygon points='12,2 14.8,8.1 21.5,8.8 16.5,13.4 17.8,20 12,16.7 6.2,20 7.5,13.4 2.5,8.8 9.2,8.1' fill='%23fef08a' stroke='%23ea580c' stroke-width='1.1'/><line x1='16' y1='16' x2='30' y2='30' stroke='%23ef4444' stroke-width='4.5' stroke-linecap='round'/></svg>")
+      12 12,
+    pointer;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100vh;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  color: #f8fafc;
+  background: #060b1c;
+  overflow-x: hidden;
+  cursor: var(--cursor-default);
+}
+
+button,
+a,
+input,
+select,
+.tree-layer,
+.door-click,
+.hotspot,
+.track-item {
+  cursor: var(--cursor-pointer) !important;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================================
+   CANVAS GLOBALES (FONDO, CONFETI Y ESTELA DE CHISPAS)
+   ========================================================= */
+#bg-canvas,
+#sparkle-canvas,
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+#bg-canvas {
+  z-index: 0;
+}
+#confetti-canvas {
+  z-index: 90;
+}
+#sparkle-canvas {
+  z-index: 95;
+}
+
+/* =========================================================
+   4 ESCENARIOS ANIMADOS DE FONDO
+   ========================================================= */
+.bg-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.bg-scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.85s ease,
+    visibility 0.85s ease;
+}
+.bg-scene.active {
+  opacity: 1;
+  visibility: visible;
+}
+.bg-scene svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+#scene-village {
+  background: linear-gradient(
+    180deg,
+    #060b1c 0%,
+    #0f1c3a 42%,
+    #1d3258 75%,
+    #2b456f 100%
+  );
+}
+#scene-aurora {
+  background: linear-gradient(
+    180deg,
+    #02040a 0%,
+    #071224 45%,
+    #0c2238 80%,
+    #102b40 100%
+  );
+}
+#scene-fireplace {
+  background: radial-gradient(
+    circle at 50% 62%,
+    #5c2810 0%,
+    #2b120a 48%,
+    #110705 100%
+  );
+}
+#scene-sleigh {
+  background: linear-gradient(
+    180deg,
+    #040715 0%,
+    #091532 45%,
+    #162a56 80%,
+    #243e6f 100%
+  );
+}
+
+@keyframes chimneySmoke {
+  0% {
+    transform: translate(0, 0) scale(0.8);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate(18px, -55px) scale(1.8);
+    opacity: 0;
+  }
+}
+.smoke-puff {
+  animation: chimneySmoke 4.5s ease-out infinite;
+}
+
+/* =========================================================
+   PARTE 1: LOGIN (ÁRBOL INTERACTIVO + TARJETA DE CHIMMY)
+   ========================================================= */
+.login-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(
+    circle at 50% 35%,
+    rgba(15, 29, 64, 0.25),
+    rgba(5, 8, 22, 0.52)
+  );
+  backdrop-filter: blur(2px);
+  overflow-y: auto;
+}
+#login-snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.login-layout {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1060px;
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  align-items: center;
+  gap: 32px;
+}
+
+.login-tree-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.tree-title {
+  font-family: "Mountains of Christmas", Georgia, serif;
+  font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+  color: #fde047;
+  text-shadow: 0 3px 18px rgba(255, 215, 0, 0.55);
+  line-height: 1.05;
+}
+.tree-subtitle {
+  font-size: 0.9rem;
+  color: #e2e8f0;
+  margin: 6px 0 6px;
+}
+.tree-wrapper {
+  width: 100%;
+  max-width: 345px;
+}
+.tree-svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.5));
+  user-select: none;
+}
+.tree-layer:hover {
+  filter: brightness(1.08);
+}
+
+@keyframes starPulse {
+  0%,
+  100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 10px #ffd700);
+  }
+  50% {
+    opacity: 0.45;
+    filter: drop-shadow(0 0 24px #fff3a1);
+  }
+}
+.star-glow {
+  animation: starPulse 2.4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes twinkleSoft {
+  0%,
+  100% {
+    opacity: 1;
+    filter: brightness(1.3);
+  }
+  50% {
+    opacity: 0.35;
+    filter: brightness(0.8);
+  }
+}
+.light-soft {
+  animation: twinkleSoft 2.1s infinite ease-in-out;
+}
+
+.tree-mini-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 8px 14px;
+  background: rgba(12, 18, 38, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+}
+.mini-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #bae6fd;
+}
+.tool-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: rgba(30, 41, 59, 0.85);
+  color: #fff;
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
+}
+.tool-btn:hover {
+  transform: scale(1.05);
+}
+.tool-btn.active {
+  background: #10b981;
+  color: #052e16;
+  border-color: #6ee7b7;
+}
+.tool-btn.danger {
+  background: rgba(225, 29, 72, 0.88);
+  border-color: #fda4af;
+}
+
+/* Tarjeta glassmorphism del login */
+.glass-card {
+  position: relative;
+  width: 100%;
+  background: rgba(12, 18, 38, 0.68);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid var(--glass-border);
+  border-radius: 28px;
+  padding: 42px 28px 30px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.garland-wrap {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 86%;
+  height: 36px;
+}
+.bulb {
+  animation: twinkleSoft 2.1s infinite ease-in-out;
+}
+.bulb:nth-child(even) {
+  animation-delay: 0.75s;
+}
+.bulb:nth-child(3n) {
+  animation-delay: 1.3s;
+}
+
+.avatar-badge {
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 25%,
+    rgba(253, 224, 71, 0.3),
+    rgba(220, 38, 38, 0.2)
+  );
+  border: 1.5px solid rgba(253, 224, 71, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.login-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--gold-light);
+  margin-bottom: 6px;
+}
+.login-subtitle {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.name-input {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  background: rgba(15, 23, 42, 0.78);
+  color: #fff;
+  font-size: 0.98rem;
+  text-align: center;
+  outline: none;
+}
+.name-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.22);
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 13px 18px;
+  border: 1px solid rgba(253, 224, 71, 0.55);
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--red-main), var(--red-dark));
+  color: var(--gold-light);
+  font-size: 0.98rem;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(153, 27, 27, 0.45);
+  transition:
+    transform 0.15s ease,
+    filter 0.15s ease;
+}
+.btn-primary:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.error-msg {
+  min-height: 20px;
+  font-size: 0.85rem;
+  color: #fecaca;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.error-msg.show {
+  opacity: 1;
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-8px);
+  }
+  40% {
+    transform: translateX(8px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(5px);
+  }
+}
+.shake {
+  animation: shake 0.42s ease both;
+}
+
+/* =========================================================
+   PARTE 2: APP PRINCIPAL (BARRA SUPERIOR + CASITA + MÚSICA)
+   ========================================================= */
+.app-shell {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  min-height: 100vh;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.glass-panel {
+  background: rgba(12, 18, 38, 0.48);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 18px;
+}
+.brand {
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: var(--gold-light);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.scenario-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.scen-btn,
+.btn-ghost {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(15, 23, 42, 0.58);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
+}
+.scen-btn:hover,
+.btn-ghost:hover {
+  transform: translateY(-1px);
+  background: rgba(30, 41, 59, 0.82);
+}
+.scen-btn.active {
+  background: linear-gradient(135deg, #fde68a, #f59e0b);
+  color: #1c1917;
+  border-color: #fde68a;
+}
+
+.main-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 310px;
+  gap: 18px;
+  align-items: center;
+  min-height: 0;
+}
+
+.cottage-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px;
+}
+.cottage-title {
+  font-family: "Mountains of Christmas", Georgia, serif;
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  color: #fef3c7;
+  text-shadow:
+    0 4px 18px rgba(0, 0, 0, 0.7),
+    0 0 18px rgba(251, 191, 36, 0.45);
+  text-align: center;
+}
+.cottage-svg {
+  width: 100%;
+  max-width: 650px;
+  height: auto;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.55));
+}
+.door-click {
+  transition: filter 0.2s ease;
+}
+.door-click:hover {
+  filter: drop-shadow(0 0 14px #fde047) brightness(1.08);
+}
+.knock-btn {
+  width: auto;
+  padding: 13px 28px;
+  border-radius: 999px;
+  font-size: 1rem;
+}
+
+/* Tarjeta del reproductor de música */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.music-card {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: rgba(12, 18, 38, 0.62);
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.card-head h2 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--gold-light);
+}
+.mini-pill {
+  font-size: 0.74rem;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  font-weight: 700;
+}
+
+.player-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.vinyl-disc {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #111 0 3px, #242424 3px 6px);
+  border: 2px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.vinyl-disc.spinning {
+  animation: spin 3.6s linear infinite;
+}
+.vinyl-core {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--red-main);
+  border: 2px solid #fff;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.track-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+.track-artist {
+  font-size: 0.78rem;
+  color: #cbd5e1;
+}
+.range-bar,
+.vol-bar {
+  accent-color: var(--gold);
+}
+.range-bar {
+  width: 100%;
+}
+.vol-bar {
+  width: 80px;
+}
+.player-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ctrl-icon {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ctrl-icon.play-main {
+  background: var(--gold);
+  color: #1c1917;
+  font-weight: 800;
+}
+
+.track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.track-item {
+  appearance: none;
+  text-align: left;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(15, 23, 42, 0.56);
+  color: #e2e8f0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+.track-item:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.track-item.active {
+  background: linear-gradient(
+    135deg,
+    rgba(251, 191, 36, 0.3),
+    rgba(220, 38, 38, 0.3)
+  );
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+
+/* =========================================================
+   PARTE 3: INTERIOR AESTHETIC (HOTSPOTS FIJOS SIN SALTOS)
+   ========================================================= */
+.interior-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(10, 6, 4, 0.78);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.interior-room {
+  width: 100%;
+  max-width: 1120px;
+  height: min(90vh, 660px);
+  background: #2b1810;
+  border: 4px solid var(--gold);
+  border-radius: 26px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.7);
+}
+.interior-top {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.interior-actions {
+  display: flex;
+  gap: 8px;
+}
+.badge-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(36, 18, 12, 0.88);
+  color: var(--gold-light);
+  font-size: 0.84rem;
+  font-weight: 700;
+  border: 1px solid var(--gold);
+}
+.interior-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hotspot-ring {
+  fill: none;
+  stroke: #fde047;
+  stroke-width: 2.6;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ringPulse 2.1s infinite ease-out;
+  pointer-events: none;
+}
+@keyframes ringPulse {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+/* Solo brillo al pasar el puntero (sin transform para evitar saltos) */
+.hotspot {
+  transition: filter 0.25s ease;
+  pointer-events: all;
+}
+.hotspot:hover {
+  filter: drop-shadow(0 0 16px #fde047) brightness(1.1);
+}
+.hotspot.discovered .hotspot-ring {
+  stroke: #10b981;
+  animation: none;
+  opacity: 0.55;
+}
+.hotspot.discovered {
+  filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.9));
+}
+
+@keyframes flameSway {
+  0% {
+    transform: scaleY(0.94) skewX(-2deg);
+  }
+  100% {
+    transform: scaleY(1.12) skewX(3deg);
+  }
+}
+.flame-anim {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: flameSway 0.68s infinite alternate ease-in-out;
+}
+.flame-anim.alt {
+  animation-delay: 0.3s;
+}
+@keyframes fireGlowPulse {
+  0%,
+  100% {
+    opacity: 0.28;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+.fire-glow {
+  animation: fireGlowPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes steamRise {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-24px);
+    opacity: 0;
+  }
+}
+.steam-wisp {
+  animation: steamRise 2.8s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes btsGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 8px #c084fc);
+  }
+  50% {
+    filter: drop-shadow(0 0 20px #d8b4fe);
+  }
+}
+.bts-neon {
+  animation: btsGlow 2.4s ease-in-out infinite;
+}
+
+@keyframes floatHalo {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+.pimm-halo {
+  animation: floatHalo 2.6s ease-in-out infinite;
+}
+
+/* =========================================================
+   MODAL DE MENSAJES SECRETOS
+   ========================================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(5, 8, 20, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease;
+}
+.modal-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+.modal-box {
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(165deg, #fffbf2, #fef3c7);
+  color: #3b2314;
+  border: 4px solid #fcd34d;
+  border-radius: 26px;
+  padding: 26px;
+  text-align: center;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+  transform: scale(0.9);
+  transition: transform 0.25s ease;
+}
+.modal-backdrop.open .modal-box {
+  transform: scale(1);
+}
+.modal-emoji {
+  font-size: 3rem;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+.modal-title {
+  font-family: "Mountains of Christmas", Georgia, serif;
+  font-size: 2rem;
+  color: #991b1b;
+  margin-bottom: 10px;
+}
+.modal-text {
+  font-size: 0.96rem;
+  font-weight: 500;
+  line-height: 1.55;
+  margin-bottom: 18px;
+}
+
+/* =========================================================
+   ADAPTACIÓN A PANTALLAS PEQUEÑAS / CELULARES
+   ========================================================= */
+@media (max-width: 900px) {
+  .login-layout,
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+  .login-overlay {
+    align-items: flex-start;
+    padding-top: 28px;
+  }
+  .tree-wrapper {
+    max-width: 280px;
+  }
+  .interior-room {
+    height: 78vh;
+  }
+}
+.snow-pile-grow {
+  transform-origin: center bottom;
+  transform-box: fill-box;
+  animation: accumulateSnow 100s ease-out forwards;
+}
+
+.snow-pile-grow {
+  animation: accumulateSnow 15s ease-out forwards;
+}
+
+@keyframes accumulateSnow {
+  0% {
+    transform: translateY(120px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-25px);
+    opacity: 1;
+  }
+}

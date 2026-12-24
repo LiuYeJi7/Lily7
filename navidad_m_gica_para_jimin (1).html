@@ -1,0 +1,4204 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Navidad Mágica🎄</title>
+
+    <!-- Fuentes navideñas desde Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Mountains+of+Christmas:wght@700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Hoja de estilos separada -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- =========================================================
+         CAPA 0: LOS 4 ESCENARIOS ANIMADOS DE FONDO
+         ========================================================= -->
+    <div class="bg-stage" aria-hidden="true">
+     <!-- Escenario 1: Aldea Nevada (mejorada con picos nevados, pinos y casitas iluminadas) -->
+      <section id="scene-village" class="bg-scene active">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <!-- Degradado del cielo nocturno -->
+            <linearGradient id="v-sky-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#060d1f" />
+              <stop offset="45%" stop-color="#0f1e3d" />
+              <stop offset="85%" stop-color="#1c3461" />
+              <stop offset="100%" stop-color="#2a4b82" />
+            </linearGradient>
+
+            <!-- Halo cálido de la luna -->
+            <radialGradient id="v-moon-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fffde7" stop-opacity="0.95" />
+              <stop offset="30%" stop-color="#fef08a" stop-opacity="0.32" />
+              <stop offset="65%" stop-color="#fef08a" stop-opacity="0.08" />
+              <stop offset="100%" stop-color="#fef08a" stop-opacity="0" />
+            </radialGradient>
+
+            <!-- Degradados para las colinas de nieve -->
+            <linearGradient id="v-snow-1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e0f2fe" />
+              <stop offset="100%" stop-color="#bae6fd" />
+            </linearGradient>
+            <linearGradient id="v-snow-2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#c8dff7" />
+              <stop offset="100%" stop-color="#93c5fd" />
+            </linearGradient>
+            <linearGradient id="v-snow-3" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#93c5fd" />
+              <stop offset="100%" stop-color="#60a5fa" />
+            </linearGradient>
+          </defs>
+
+          <!-- Cielo nocturno -->
+          <rect width="1440" height="900" fill="url(#v-sky-grad)" />
+
+          <!-- Estrellas dispersas -->
+          <g fill="#ffffff">
+            <circle cx="120" cy="110" r="1.8" opacity="0.85" />
+            <circle cx="240" cy="190" r="1.3" opacity="0.65" />
+            <circle cx="380" cy="85" r="2" opacity="0.9" />
+            <circle cx="510" cy="160" r="1.4" opacity="0.7" />
+            <circle cx="660" cy="70" r="1.7" opacity="0.8" />
+            <circle cx="790" cy="140" r="1.2" opacity="0.6" />
+            <circle cx="920" cy="95" r="1.9" opacity="0.85" />
+            <circle cx="1020" cy="240" r="1.3" opacity="0.6" />
+            <circle cx="1290" cy="120" r="1.7" opacity="0.8" />
+            <circle cx="1370" cy="260" r="1.5" opacity="0.75" />
+            <circle cx="180" cy="310" r="1.2" opacity="0.55" />
+            <circle cx="460" cy="280" r="1.5" opacity="0.65" />
+            <circle cx="840" cy="260" r="1.4" opacity="0.6" />
+          </g>
+
+          <!-- Luna llena con halo suave y cráteres -->
+          <circle cx="1140" cy="180" r="210" fill="url(#v-moon-glow)" />
+          <circle cx="1140" cy="180" r="52" fill="#fef9c3" />
+          <circle cx="1126" cy="168" r="9" fill="#fde68a" opacity="0.38" />
+          <circle cx="1156" cy="192" r="12" fill="#fde68a" opacity="0.32" />
+          <circle cx="1148" cy="160" r="5.5" fill="#fde68a" opacity="0.35" />
+
+          <!-- Montañas lejanas -->
+          <path
+            d="M0,620 L180,430 L340,560 L540,390 L760,570 L970,380 L1180,540 L1320,410 L1440,520 L1440,900 L0,900 Z"
+            fill="#16294a"
+          />
+          <!-- Caras iluminadas y picos nevados en las montañas -->
+          <g fill="#dbeafe" opacity="0.28">
+            <polygon points="180,430 180,520 265,495" />
+            <polygon points="540,390 540,505 645,480" />
+            <polygon points="970,380 970,500 1075,470" />
+            <polygon points="1320,410 1320,490 1390,468" />
+          </g>
+          <g fill="#e0f2fe" opacity="0.82">
+            <polygon points="180,430 142,470 165,464 180,478 198,465 216,468" />
+            <polygon points="540,390 492,442 522,434 540,450 564,435 588,440" />
+            <polygon points="970,380 924,428 954,422 970,438 992,420 1018,426" />
+            <polygon points="1320,410 1286,448 1308,442 1320,454 1338,442 1354,446" />
+          </g>
+
+          <!-- Colina nevada trasera -->
+          <path
+            d="M0,665 Q300,595 620,655 T1440,625 L1440,900 L0,900 Z"
+            fill="url(#v-snow-1)"
+            opacity="0.92"
+          />
+
+          <!-- Pinos silueteados en la colina trasera -->
+          <g fill="#123042">
+            <!-- Grupo izquierdo -->
+            <polygon points="130,638 112,676 148,676" />
+            <polygon points="130,618 116,650 144,650" />
+            <polygon points="168,644 152,678 184,678" />
+            <polygon points="168,626 156,656 180,656" />
+            <!-- Grupo central -->
+            <polygon points="485,626 468,664 502,664" />
+            <polygon points="485,606 472,638 498,638" />
+            <polygon points="890,622 872,660 908,660" />
+            <polygon points="890,602 876,634 904,634" />
+            <!-- Grupo derecho -->
+            <polygon points="1245,622 1226,664 1264,664" />
+            <polygon points="1245,600 1230,634 1260,634" />
+            <polygon points="1290,630 1274,666 1306,666" />
+          </g>
+
+          <!-- Casitas navideñas iluminadas (aldea en el horizonte) -->
+          <!-- Casita izquierda -->
+          <g transform="translate(230, 622)">
+            <!-- Chimenea y humito -->
+            <rect x="44" y="-6" width="9" height="18" fill="#475569" />
+            <circle cx="49" cy="-14" r="5" fill="#e2e8f0" opacity="0.35" />
+            <circle cx="55" cy="-23" r="6.5" fill="#e2e8f0" opacity="0.22" />
+            <!-- Pared y techo nevado -->
+            <rect x="0" y="18" width="64" height="38" rx="2" fill="#334155" />
+            <polygon points="-6,20 32,-6 70,20" fill="#1e293b" />
+            <path d="M-8,20 L32,-9 L72,20 L63,21 L32,-2 L1,21 Z" fill="#f8fafc" />
+            <!-- Ventanas cálidas encendidas -->
+            <rect x="11" y="29" width="14" height="14" rx="2" fill="#fde047" />
+            <rect x="39" y="29" width="14" height="14" rx="2" fill="#fde047" />
+            <line x1="18" y1="29" x2="18" y2="43" stroke="#92400e" stroke-width="1.2" />
+            <line x1="46" y1="29" x2="46" y2="43" stroke="#92400e" stroke-width="1.2" />
+          </g>
+
+
+          <!-- Colina nevada intermedia -->
+          <path
+            d="M0,715 Q320,640 680,705 T1440,685 L1440,900 L0,900 Z"
+            fill="url(#v-snow-2)"
+          />
+
+          <!-- Colina nevada de primer plano -->
+          <path
+            d="M0,765 Q420,710 860,765 T1440,740 L1440,900 L0,900 Z"
+            fill="url(#v-snow-3)"
+          />
+          <!-- Sutil brillo de nieve en la cresta delantera -->
+          <path
+            d="M0,765 Q420,710 860,765 T1440,740"
+            fill="none"
+            stroke="#f0f9ff"
+            stroke-width="3"
+            opacity="0.65"
+          />
+        </svg>
+      </section>
+          <!-- Cabaña izquierda con humo -->
+          <g transform="translate(180, 625)">
+            <rect x="52" y="0" width="12" height="24" fill="#3a1e11" />
+            <circle class="smoke-puff" cx="58" cy="-4" r="7" fill="#e2e8f0" />
+            <circle
+              class="smoke-puff"
+              cx="62"
+              cy="-8"
+              r="5"
+              fill="#e2e8f0"
+              style="animation-delay: 2.1s"
+            />
+            <rect x="0" y="34" width="76" height="48" fill="#5c331e" />
+            <polygon points="-8,36 38,0 84,36" fill="#e2e8f0" />
+            <rect x="14" y="48" width="16" height="16" fill="#fde047" />
+            <rect x="46" y="48" width="16" height="16" fill="#fde047" />
+          </g>
+          <!-- Cabaña derecha con humo -->
+          <g transform="translate(1160, 635)">
+            <rect x="44" y="0" width="11" height="22" fill="#3a1e11" />
+            <circle
+              class="smoke-puff"
+              cx="50"
+              cy="-4"
+              r="6"
+              fill="#e2e8f0"
+              style="animation-delay: 1s"
+            />
+            <rect x="0" y="30" width="66" height="44" fill="#47281c" />
+            <polygon points="-6,32 33,0 72,32" fill="#e2e8f0" />
+            <rect x="12" y="44" width="14" height="14" fill="#fef08a" />
+            <rect x="40" y="44" width="14" height="14" fill="#fef08a" />
+          </g>
+        </svg>
+      </section>
+
+      <!-- Escenario 2: Aurora Boreal -->
+      <section id="scene-aurora" class="bg-scene">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+          <path
+            d="M0,745 Q400,695 790,748 T1440,720 L1440,900 L0,900 Z"
+            fill="#0d2430"
+          />
+          <g fill="#040d14">
+            <polygon points="95,520 20,760 170,760" />
+            <polygon points="245,565 180,790 310,790" />
+            <polygon points="1195,535 1125,795 1265,795" />
+            <polygon points="1355,495 1275,785 1435,785" />
+          </g>
+        </svg>
+      </section>
+<!-- Escenario 3: Chimenea Cálida (mejorada con ambiente, ladrillos, fuego y reflejos) -->
+      <section id="scene-fireplace" class="bg-scene">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <!-- Degradado de la pared cálida -->
+            <linearGradient id="fp-wall-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#140905" />
+              <stop offset="55%" stop-color="#291209" />
+              <stop offset="100%" stop-color="#3b180b" />
+            </linearGradient>
+
+            <!-- Resplandor ambiental grande del fuego -->
+            <radialGradient id="fp-ambient-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fde047" stop-opacity="0.45" />
+              <stop offset="32%" stop-color="#f97316" stop-opacity="0.32" />
+              <stop offset="68%" stop-color="#ea580c" stop-opacity="0.12" />
+              <stop offset="100%" stop-color="#ff6b00" stop-opacity="0" />
+            </radialGradient>
+
+            <!-- Reflejo del fuego sobre el piso -->
+            <radialGradient id="fp-floor-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#f97316" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#f97316" stop-opacity="0" />
+            </radialGradient>
+
+            <!-- Degradado del piso de madera oscura -->
+            <linearGradient id="fp-floor-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#261108" />
+              <stop offset="100%" stop-color="#120703" />
+            </linearGradient>
+          </defs>
+
+          <!-- Pared de fondo -->
+          <rect width="1440" height="740" fill="url(#fp-wall-grad)" />
+
+          <!-- Textura sutil de ladrillos en la pared -->
+          <g fill="#4a1d0f" opacity="0.22">
+            <rect x="60" y="140" width="96" height="32" rx="4" />
+            <rect x="172" y="140" width="96" height="32" rx="4" />
+            <rect x="115" y="186" width="96" height="32" rx="4" />
+            <rect x="1170" y="140" width="96" height="32" rx="4" />
+            <rect x="1282" y="140" width="96" height="32" rx="4" />
+            <rect x="1225" y="186" width="96" height="32" rx="4" />
+            <rect x="80" y="420" width="96" height="32" rx="4" />
+            <rect x="192" y="420" width="96" height="32" rx="4" />
+            <rect x="1190" y="420" width="96" height="32" rx="4" />
+            <rect x="1302" y="420" width="96" height="32" rx="4" />
+          </g>
+
+          <!-- Resplandor ambiental cálido (palpita suavemente) -->
+          <circle
+            class="fire-glow"
+            cx="720"
+            cy="580"
+            r="560"
+            fill="url(#fp-ambient-glow)"
+          />
+
+          <!-- Estructura grande de la chimenea al fondo -->
+          <g transform="translate(420, 260)">
+            <!-- Cuerpo de ladrillo oscuro -->
+            <rect
+              x="20"
+              y="30"
+              width="560"
+              height="450"
+              rx="10"
+              fill="#3f1a0d"
+              stroke="#1a0b06"
+              stroke-width="4"
+            />
+
+            <!-- Repisa superior de madera -->
+            <rect x="-10" y="0" width="620" height="36" rx="8" fill="#4a2818" stroke="#1a0b06" stroke-width="3" />
+            <rect x="-2" y="6" width="604" height="6" rx="3" fill="#7c4a2d" opacity="0.35" />
+
+            <!-- Calcetines silueteados cálidos en la repisa -->
+            <path d="M100,36 L100,96 Q100,116 122,116 L134,116 Q142,116 142,128 Q142,138 128,138 L94,138 Q78,138 78,118 L78,36 Z" fill="#7f1d1d" opacity="0.85" />
+            <rect x="74" y="34" width="32" height="12" rx="4" fill="#fef3c7" opacity="0.85" />
+            <path d="M500,36 L500,96 Q500,116 478,116 L466,116 Q458,116 458,128 Q458,138 472,138 L506,138 Q522,138 522,118 L522,36 Z" fill="#14532d" opacity="0.85" />
+            <rect x="494" y="34" width="32" height="12" rx="4" fill="#fef3c7" opacity="0.85" />
+
+            <!-- Arco interior oscuro del hogar -->
+            <path
+              d="M110,480 L110,240 Q300,130 490,240 L490,480 Z"
+              fill="#120704"
+              stroke="#240f08"
+              stroke-width="6"
+            />
+
+            <!-- Resplandor interno dentro del arco -->
+            <ellipse
+              class="fire-glow"
+              cx="300"
+              cy="390"
+              rx="150"
+              ry="95"
+              fill="#f97316"
+              opacity="0.32"
+            />
+
+            <!-- Troncos de madera cruzados -->
+            <g>
+              <rect x="175" y="438" width="250" height="28" rx="10" transform="rotate(-7 300 452)" fill="#2d140a" stroke="#120704" stroke-width="2" />
+              <rect x="175" y="438" width="250" height="28" rx="10" transform="rotate(7 300 452)" fill="#3d1b0e" stroke="#120704" stroke-width="2" />
+            </g>
+
+            <!-- Llamas de fuego grandes y acogedoras (3 capas) -->
+            <path
+              class="flame-anim"
+              d="M210,446 C192,365 245,305 262,250 C278,288 292,235 308,210 C328,265 338,290 348,268 C374,322 405,372 388,446 Q300,468 210,446 Z"
+              fill="#ea580c"
+              opacity="0.92"
+            />
+            <path
+              class="flame-anim alt"
+              d="M238,446 C228,382 268,332 284,282 C298,314 308,278 318,260 C338,312 372,366 360,446 Q300,462 238,446 Z"
+              fill="#f97316"
+            />
+            <path
+              class="flame-anim"
+              d="M266,446 C262,404 286,368 300,326 C314,368 338,404 334,446 Q300,458 266,446 Z"
+              fill="#fef08a"
+            />
+
+            <!-- Chispitas / brasas cálidas flotando -->
+            <g fill="#fde047">
+              <circle cx="255" cy="245" r="3" opacity="0.7" />
+              <circle cx="345" cy="220" r="2.5" opacity="0.6" />
+              <circle cx="290" cy="185" r="2.2" opacity="0.55" />
+              <circle cx="365" cy="275" r="2" opacity="0.65" />
+              <circle cx="230" cy="295" r="2.4" opacity="0.5" />
+            </g>
+          </g>
+
+          <!-- Piso de madera oscura -->
+          <rect x="0" y="740" width="1440" height="160" fill="url(#fp-floor-grad)" />
+          <!-- Líneas sutiles de las tablas del piso -->
+          <g stroke="#0a0402" stroke-width="2" opacity="0.55">
+            <line x1="0" y1="780" x2="1440" y2="780" />
+            <line x1="0" y1="825" x2="1440" y2="825" />
+            <line x1="0" y1="870" x2="1440" y2="870" />
+          </g>
+          <!-- Reflejo cálido del fuego proyectado sobre el piso -->
+          <ellipse
+            class="fire-glow"
+            cx="720"
+            cy="760"
+            rx="420"
+            ry="58"
+            fill="url(#fp-floor-glow)"
+          />
+        </svg>
+      </section>
+
+      <!-- Escenario 4: Cielo de Nochebuena (mejorado con luna brillante, nubes, pinos y trineo mágico) -->
+      <section id="scene-sleigh" class="bg-scene">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <!-- Degradado del cielo nocturno -->
+            <linearGradient id="sl-sky-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#050b1a" />
+              <stop offset="48%" stop-color="#0d1b3a" />
+              <stop offset="85%" stop-color="#193262" />
+              <stop offset="100%" stop-color="#254885" />
+            </linearGradient>
+
+            <!-- Halo luminoso de la luna -->
+            <radialGradient id="sl-moon-halo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fffde7" stop-opacity="0.95" />
+              <stop offset="42%" stop-color="#fef08a" stop-opacity="0.32" />
+              <stop offset="72%" stop-color="#bae6fd" stop-opacity="0.1" />
+              <stop offset="100%" stop-color="#bae6fd" stop-opacity="0" />
+            </radialGradient>
+
+            <!-- Degradado para la estela mágica -->
+            <linearGradient id="sl-trail-grad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#fde047" stop-opacity="0" />
+              <stop offset="100%" stop-color="#fef08a" stop-opacity="0.7" />
+            </linearGradient>
+          </defs>
+
+          <!-- Cielo nocturno -->
+          <rect width="1440" height="900" fill="url(#sl-sky-grad)" />
+
+          <!-- Estrellas dispersas -->
+          <g fill="#ffffff">
+            <circle cx="110" cy="120" r="1.8" opacity="0.85" />
+            <circle cx="220" cy="210" r="1.4" opacity="0.65" />
+            <circle cx="340" cy="95" r="2.2" opacity="0.9" />
+            <circle cx="460" cy="180" r="1.3" opacity="0.7" />
+            <circle cx="520" cy="80" r="1.7" opacity="0.8" />
+            <circle cx="910" cy="90" r="1.8" opacity="0.85" />
+            <circle cx="1010" cy="175" r="1.3" opacity="0.65" />
+            <circle cx="1130" cy="110" r="2" opacity="0.9" />
+            <circle cx="1270" cy="195" r="1.5" opacity="0.75" />
+            <circle cx="1360" cy="130" r="1.6" opacity="0.8" />
+            <circle cx="160" cy="360" r="1.3" opacity="0.55" />
+            <circle cx="1210" cy="340" r="1.4" opacity="0.6" />
+          </g>
+
+          <!-- Estrella fugaz sutil -->
+          <g opacity="0.7">
+            <line x1="250" y1="145" x2="335" y2="175" stroke="#fef9c3" stroke-width="2" stroke-linecap="round" opacity="0.5" />
+            <circle cx="335" cy="175" r="2.5" fill="#fffde7" />
+          </g>
+
+          <!-- Luna llena enorme con halo y cráteres delicados -->
+          <circle cx="720" cy="270" r="290" fill="url(#sl-moon-halo)" />
+          <circle cx="720" cy="270" r="145" fill="#fef9c3" opacity="0.95" />
+          <g fill="#fde68a" opacity="0.32">
+            <circle cx="672" cy="222" r="24" />
+            <circle cx="768" cy="245" r="18" />
+            <circle cx="745" cy="332" r="28" />
+            <circle cx="648" cy="308" r="14" />
+          </g>
+
+          <!-- Nubes nocturnas suaves cruzando cerca de la luna -->
+          <g fill="#172b52" opacity="0.48">
+            <ellipse cx="470" cy="355" rx="135" ry="26" />
+            <ellipse cx="545" cy="340" rx="85" ry="22" />
+            <ellipse cx="965" cy="315" rx="140" ry="24" />
+            <ellipse cx="890" cy="302" rx="80" ry="20" />
+          </g>
+
+          <!-- Estela de polvo mágico detrás del trineo -->
+          <g>
+            <path d="M405,315 Q490,305 568,282" fill="none" stroke="url(#sl-trail-grad)" stroke-width="3" stroke-linecap="round" />
+            <g fill="#fef08a">
+              <circle cx="535" cy="292" r="2.2" opacity="0.85" />
+              <circle cx="508" cy="302" r="1.8" opacity="0.7" />
+              <circle cx="482" cy="300" r="2.5" opacity="0.6" />
+              <circle cx="458" cy="312" r="1.5" opacity="0.5" />
+              <circle cx="430" cy="308" r="2" opacity="0.4" />
+            </g>
+          </g>
+
+          <!-- Silueta detallada del trineo de Santa y 2 renos volando -->
+          <g fill="#091532" transform="translate(555, 222) scale(0.95)">
+            <!-- Patines curvos del trineo -->
+            <path
+              d="M4,66 Q30,78 96,74 Q112,72 114,58"
+              fill="none"
+              stroke="#091532"
+              stroke-width="4.5"
+              stroke-linecap="round"
+            />
+            <line x1="28" y1="60" x2="28" y2="71" stroke="#091532" stroke-width="3.5" />
+            <line x1="78" y1="60" x2="78" y2="72" stroke="#091532" stroke-width="3.5" />
+
+            <!-- Cuerpo del trineo -->
+            <path d="M10,36 Q10,62 32,62 L88,62 Q102,62 104,44 L86,44 Q82,50 70,50 L28,50 Q18,50 18,36 Z" />
+
+            <!-- Saco de regalos -->
+            <path d="M16,38 Q12,18 32,20 Q46,20 44,44 L20,44 Z" />
+
+            <!-- Silueta de Santa y gorrito -->
+            <circle cx="62" cy="24" r="9.5" />
+            <path d="M52,20 Q60,8 74,16 L54,22 Z" />
+            <circle cx="75" cy="16" r="2.8" />
+            <rect x="52" y="32" width="22" height="18" rx="6" />
+
+            <!-- Riendas conectando el trineo con los renos -->
+            <path
+              d="M72,38 Q118,46 158,40 Q186,36 226,32"
+              fill="none"
+              stroke="#091532"
+              stroke-width="2"
+            />
+
+            <!-- Reno 1 (trasero) -->
+            <g transform="translate(152, 34)">
+              <!-- Cuerpo -->
+              <ellipse cx="14" cy="14" rx="18" ry="8.5" transform="rotate(-10 14 14)" />
+              <!-- Cuello y cabeza -->
+              <path d="M26,10 L35,-2 L44,0 L42,6 L34,5 L28,16 Z" />
+              <!-- Astas -->
+              <path d="M36,-1 L34,-12 M36,-1 L42,-10 M34,-6 L29,-9" fill="none" stroke="#091532" stroke-width="1.8" stroke-linecap="round" />
+              <!-- Patas galopando -->
+              <path d="M2,18 L-10,28 M6,20 L-4,31 M22,16 L32,27 M26,14 L38,22" fill="none" stroke="#091532" stroke-width="2.5" stroke-linecap="round" />
+              <!-- Colita -->
+              <circle cx="-4" cy="12" r="2.5" />
+            </g>
+
+            <!-- Reno 2 (Rodolfo, delantero) -->
+            <g transform="translate(220, 22)">
+              <!-- Cuerpo -->
+              <ellipse cx="14" cy="14" rx="18" ry="8.5" transform="rotate(-12 14 14)" />
+              <!-- Cuello y cabeza -->
+              <path d="M26,10 L35,-3 L45,-1 L43,5 L34,4 L28,16 Z" />
+              <!-- Astas -->
+              <path d="M36,-2 L34,-13 M36,-2 L43,-11 M34,-7 L29,-10" fill="none" stroke="#091532" stroke-width="1.8" stroke-linecap="round" />
+              <!-- Nariz roja brillante de Rodolfo -->
+              <circle cx="45.5" cy="1.5" r="2.6" fill="#ef4444" />
+              <circle cx="45.5" cy="1.5" r="5" fill="#ef4444" opacity="0.35" />
+              <!-- Patas galopando -->
+              <path d="M2,18 L-10,28 M6,20 L-4,31 M22,16 L32,27 M26,14 L38,22" fill="none" stroke="#091532" stroke-width="2.5" stroke-linecap="round" />
+              <!-- Colita -->
+              <circle cx="-4" cy="12" r="2.5" />
+            </g>
+          </g>
+
+          <!-- Colina trasera azul nocturno -->
+          <path
+            d="M0,710 Q380,610 740,695 T1440,655 L1440,900 L0,900 Z"
+            fill="#1e3a6e"
+          />
+
+          <!-- Pinos silueteados en la colina trasera -->
+          <g fill="#10254a">
+            <polygon points="150,655 130,696 170,696" />
+            <polygon points="150,632 135,668 165,668" />
+            <polygon points="195,660 178,698 212,698" />
+            <polygon points="1160,645 1140,688 1180,688" />
+            <polygon points="1160,622 1145,658 1175,658" />
+            <polygon points="1210,652 1192,690 1228,690" />
+            <polygon points="1280,640 1262,682 1298,682" />
+          </g>
+
+          <!-- Colina delantera oscura -->
+          <path
+            d="M0,760 Q450,690 880,765 T1440,725 L1440,900 L0,900 Z"
+            fill="#0f2347"
+          />
+          <!-- Sutil reflejo lunar en la cresta de la colina -->
+          <path
+            d="M0,760 Q450,690 880,765 T1440,725"
+            fill="none"
+            stroke="#93c5fd"
+            stroke-width="2.5"
+            opacity="0.32"
+          />
+        </svg>
+      </section>
+        </svg>
+      </section>
+    </div>
+
+    <!-- Lienzos (Canvas) para efectos globales -->
+    <canvas id="bg-canvas"></canvas>
+    <canvas id="confetti-canvas"></canvas>
+    <canvas id="sparkle-canvas"></canvas>
+
+    <!-- =========================================================
+         PARTE 1: PANTALLA DE LOGIN (ÁRBOL + TARJETA DE CHIMMY)
+         ========================================================= -->
+    <div id="login-overlay" class="login-overlay">
+      <canvas id="login-snow-canvas"></canvas>
+
+      <div class="login-layout">
+        <!-- Columna izquierda: Árbol interactivo -->
+        <section
+          class="login-tree-side"
+          aria-label="Árbol de Navidad interactivo"
+        >
+          <h1 class="tree-title">¡Feliz Navidad y Año Nuevo!</h1>
+          <p class="tree-subtitle">
+            Haz clic sobre el árbol para colocar más esferas o luces ✨
+          </p>
+
+          <div class="tree-wrapper">
+            <svg id="loginTree" viewBox="0 0 400 500" class="tree-svg">
+              <defs>
+                <linearGradient
+                  id="treeGrad1"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stop-color="#2ecc71" />
+                  <stop offset="100%" stop-color="#145a32" />
+                </linearGradient>
+                <linearGradient
+                  id="treeGrad2"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stop-color="#27ae60" />
+                  <stop offset="100%" stop-color="#0e4225" />
+                </linearGradient>
+                <linearGradient
+                  id="treeGrad3"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stop-color="#1e8449" />
+                  <stop offset="100%" stop-color="#0b361e" />
+                </linearGradient>
+                <linearGradient
+                  id="trunkGrad"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="0%"
+                >
+                  <stop offset="0%" stop-color="#4e342e" />
+                  <stop offset="50%" stop-color="#795548" />
+                  <stop offset="100%" stop-color="#3e2723" />
+                </linearGradient>
+                <radialGradient id="starGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fffde7" />
+                  <stop offset="40%" stop-color="#ffd54f" />
+                  <stop offset="100%" stop-color="#ff8f00" />
+                </radialGradient>
+                <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+                  <feMerge>
+                    <feMergeNode in="coloredBlur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <ellipse
+                cx="200"
+                cy="455"
+                rx="170"
+                ry="30"
+                fill="#e2e8f0"
+                opacity="0.9"
+              />
+              <ellipse cx="200" cy="455" rx="150" ry="22" fill="#f8fafc" />
+              <rect
+                x="178"
+                y="385"
+                width="44"
+                height="65"
+                rx="6"
+                fill="url(#trunkGrad)"
+              />
+              <g id="treeFoliage" class="tree-layer">
+                <polygon
+                  points="200,220 55,400 345,400"
+                  fill="url(#treeGrad3)"
+                  stroke="#0e4225"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <polygon
+                  points="200,165 78,330 322,330"
+                  fill="url(#treeGrad2)"
+                  stroke="#0e4225"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <polygon
+                  points="200,115 105,255 295,255"
+                  fill="url(#treeGrad1)"
+                  stroke="#145a32"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <polygon
+                  points="200,65 132,185 268,185"
+                  fill="url(#treeGrad1)"
+                  stroke="#14532d"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+              </g>
+              <path
+                d="M 145 170 Q 200 198 255 170"
+                fill="none"
+                stroke="#fcd34d"
+                stroke-width="2.5"
+                stroke-dasharray="4 4"
+                opacity="0.75"
+                pointer-events="none"
+              />
+              <path
+                d="M 118 240 Q 200 278 282 240"
+                fill="none"
+                stroke="#fcd34d"
+                stroke-width="2.5"
+                stroke-dasharray="4 4"
+                opacity="0.75"
+                pointer-events="none"
+              />
+              <path
+                d="M 90 315 Q 200 360 310 315"
+                fill="none"
+                stroke="#fcd34d"
+                stroke-width="2.5"
+                stroke-dasharray="4 4"
+                opacity="0.75"
+                pointer-events="none"
+              />
+              <g id="lightsGroup" filter="url(#glow)" pointer-events="none"></g>
+              <g id="ornamentsGroup" pointer-events="none"></g>
+              <g transform="translate(200, 62)">
+                <polygon
+                  class="star-glow"
+                  points="0,-28 8,-10 28,-8 13,5 17,24 0,14 -17,24 -13,5 -28,-8 -8,-10"
+                  fill="url(#starGrad)"
+                  stroke="#fff8e1"
+                  stroke-width="1.5"
+                />
+              </g>
+              <!-- Regalos debajo del árbol -->
+              <g id="giftsGroup">
+                <g transform="translate(88, 398)">
+                  <rect
+                    x="0"
+                    y="10"
+                    width="54"
+                    height="44"
+                    rx="4"
+                    fill="#dc2626"
+                  />
+                  <rect x="22" y="10" width="10" height="44" fill="#fbbf24" />
+                  <rect x="0" y="28" width="54" height="9" fill="#fbbf24" />
+                  <rect
+                    x="-3"
+                    y="4"
+                    width="60"
+                    height="10"
+                    rx="2"
+                    fill="#ef4444"
+                  />
+                  <path
+                    d="M27,4 C15,-8 8,2 27,4 C46,2 39,-8 27,4"
+                    fill="#fbbf24"
+                  />
+                </g>
+                <g transform="translate(242, 392)">
+                  <rect
+                    x="0"
+                    y="10"
+                    width="62"
+                    height="50"
+                    rx="4"
+                    fill="#2563eb"
+                  />
+                  <rect x="25" y="10" width="12" height="50" fill="#e2e8f0" />
+                  <rect x="0" y="30" width="62" height="10" fill="#e2e8f0" />
+                  <rect
+                    x="-4"
+                    y="4"
+                    width="70"
+                    height="11"
+                    rx="2"
+                    fill="#3b82f6"
+                  />
+                  <path
+                    d="M31,4 C16,-10 10,2 31,4 C52,2 46,-10 31,4"
+                    fill="#e2e8f0"
+                  />
+                </g>
+                <g transform="translate(152, 418)">
+                  <rect
+                    x="0"
+                    y="8"
+                    width="42"
+                    height="34"
+                    rx="4"
+                    fill="#7c3aed"
+                  />
+                  <rect x="17" y="8" width="8" height="34" fill="#f472b6" />
+                  <rect
+                    x="-2"
+                    y="2"
+                    width="46"
+                    height="8"
+                    rx="2"
+                    fill="#8b5cf6"
+                  />
+                  <path
+                    d="M21,2 C10,-8 5,0 21,2 C37,0 32,-8 21,2"
+                    fill="#f472b6"
+                  />
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Controles del árbol -->
+          <div class="tree-mini-bar">
+            <span class="mini-label">Agregar:</span>
+            <button id="toolOrnamentBtn" class="tool-btn active" type="button">
+              🔴 Esfera
+            </button>
+            <button id="toolLightBtn" class="tool-btn" type="button">
+              ✨ Luz
+            </button>
+            <button id="resetTreeBtn" class="tool-btn danger" type="button">
+              ↺ Reiniciar
+            </button>
+          </div>
+        </section>
+
+        <!-- Columna derecha: Tarjeta de Login de Chimmy -->
+        <section
+          id="login-card"
+          class="glass-card"
+          aria-label="Inicio de sesión navideño"
+        >
+          <svg
+            class="garland-wrap"
+            viewBox="0 0 360 40"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M4,12 Q90,34 180,14 T356,12"
+              stroke="#14532d"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+            <circle class="bulb" cx="38" cy="21" r="5" fill="#fde047" />
+            <circle class="bulb" cx="88" cy="25" r="5" fill="#f87171" />
+            <circle class="bulb" cx="140" cy="21" r="5" fill="#34d399" />
+            <circle class="bulb" cx="184" cy="14" r="5.5" fill="#fde047" />
+            <circle class="bulb" cx="232" cy="8" r="5" fill="#60a5fa" />
+            <circle class="bulb" cx="282" cy="9" r="5" fill="#f87171" />
+            <circle class="bulb" cx="328" cy="12" r="5" fill="#fde047" />
+          </svg>
+
+          <div class="avatar-badge" aria-hidden="true">
+            <svg width="68" height="68" viewBox="0 0 100 100">
+              <ellipse
+                cx="22"
+                cy="58"
+                rx="9"
+                ry="16"
+                transform="rotate(18 22 58)"
+                fill="#1c1917"
+              />
+              <ellipse
+                cx="78"
+                cy="58"
+                rx="9"
+                ry="16"
+                transform="rotate(-18 78 58)"
+                fill="#1c1917"
+              />
+              <circle
+                cx="50"
+                cy="56"
+                r="28"
+                fill="#facc15"
+                stroke="#ca8a04"
+                stroke-width="2"
+              />
+              <ellipse cx="50" cy="60" rx="20" ry="17" fill="#ffffff" />
+              <path
+                d="M24,42 Q50,2 82,30 L70,44 Q50,32 24,42 Z"
+                fill="#dc2626"
+              />
+              <rect
+                x="21"
+                y="36"
+                width="52"
+                height="10"
+                rx="5"
+                fill="#f8fafc"
+              />
+              <circle cx="84" cy="31" r="7" fill="#f8fafc" />
+              <circle cx="42" cy="56" r="2.8" fill="#1c1917" />
+              <circle cx="58" cy="56" r="2.8" fill="#1c1917" />
+              <ellipse
+                cx="35"
+                cy="62"
+                rx="3.8"
+                ry="2.2"
+                fill="#fda4af"
+                opacity="0.8"
+              />
+              <ellipse
+                cx="65"
+                cy="62"
+                rx="3.8"
+                ry="2.2"
+                fill="#fda4af"
+                opacity="0.8"
+              />
+              <ellipse cx="50" cy="61" rx="2.4" ry="1.8" fill="#1c1917" />
+              <path
+                d="M46,66 Q50,71 54,66"
+                fill="none"
+                stroke="#1c1917"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+
+          <h2 class="login-title">Entrada Navideña</h2>
+          <p class="login-subtitle">
+            Es un milagro que lo encontraras. 🤣 🤣 <br />Cual será la
+            contraseña?🎄
+          </p>
+
+          <form id="login-form" class="login-form" novalidate>
+            <input
+              id="name-input"
+              class="name-input"
+              type="text"
+              placeholder="Empieza por J..."
+              autocomplete="off"
+            />
+            <button type="submit" class="btn-primary">Entrar ✨</button>
+            <div id="error-msg" class="error-msg" role="alert">
+              Ups, vuelve a intentarlo. 🎄 Pista: Tiene que ver con BTS. 🎄
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         PARTE 2: APP PRINCIPAL (CASITA + REPRODUCTOR MP3)
+         ========================================================= -->
+    <div id="app-shell" class="app-shell hidden">
+      <header class="top-bar glass-panel">
+        <div class="brand">🎄 <span>Escenarios:</span></div>
+        <nav class="scenario-tabs" aria-label="Cambiar escenario de fondo">
+          <button
+            class="scen-btn active"
+            data-scene="scene-village"
+            type="button"
+          >
+            🏘️ Aldea Nevada
+          </button>
+          <button class="scen-btn" data-scene="scene-aurora" type="button">
+            🌌 Aurora Boreal
+          </button>
+          <button class="scen-btn" data-scene="scene-fireplace" type="button">
+            🔥 Chimenea
+          </button>
+          <button class="scen-btn" data-scene="scene-sleigh" type="button">
+            🛷 Nochebuena
+          </button>
+        </nav>
+        <button id="logout-btn" class="btn-ghost" type="button">Salir</button>
+      </header>
+
+      <main class="main-grid">
+        <!-- Casita exterior interactiva -->
+        <section class="cottage-stage" aria-label="La Casa Navideña de Chimmy">
+          <h2 class="cottage-title">La Casa Navideña de Lily</h2>
+          <svg viewBox="0 0 680 420" class="cottage-svg">
+            <defs>
+              <filter
+                id="fairyGlow"
+                x="-60%"
+                y="-60%"
+                width="220%"
+                height="220%"
+              >
+                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <ellipse
+              cx="340"
+              cy="378"
+              rx="310"
+              ry="34"
+              fill="#e0f2fe"
+              opacity="0.92"
+            />
+            <ellipse cx="340" cy="382" rx="260" ry="24" fill="#f8fafc" />
+
+           <!-- Pinos nevados con luces (mejorados con nieve, guirnaldas y sombra) -->
+            <!-- Pino izquierdo -->
+            <g transform="translate(88, 175)">
+              <!-- Sombra suave en la nieve -->
+              <ellipse cx="32" cy="186" rx="44" ry="8" fill="#0f172a" opacity="0.28" />
+
+              <!-- Tronco con borde y textura -->
+              <rect x="23" y="148" width="18" height="38" rx="3" fill="#4a2818" stroke="#29150b" stroke-width="1.5" />
+              <line x1="28" y1="152" x2="28" y2="182" stroke="#7c4a2d" stroke-width="2" opacity="0.45" />
+
+              <!-- Capa inferior de ramas -->
+              <path d="M32,76 L-14,154 Q32,162 78,154 Z" fill="#0f3f24" stroke="#092616" stroke-width="1.2" stroke-linejoin="round" />
+              <path d="M32,76 L-8,150 Q32,156 72,150 Z" fill="#14532d" />
+              <!-- Nieve acumulada en capa inferior -->
+              <path d="M32,76 L6,122 Q20,128 32,118 Q44,128 58,122 Z" fill="#e0f2fe" opacity="0.78" />
+              <path d="M-12,152 Q6,144 20,152 Q32,145 46,152 Q60,144 76,152 L74,156 Q32,162 -10,156 Z" fill="#f8fafc" opacity="0.92" />
+
+              <!-- Capa media de ramas -->
+              <path d="M32,36 L-4,106 Q32,114 68,106 Z" fill="#14532d" stroke="#092616" stroke-width="1.2" stroke-linejoin="round" />
+              <path d="M32,36 L2,102 Q32,108 62,102 Z" fill="#166534" />
+              <!-- Nieve acumulada en capa media -->
+              <path d="M-2,104 Q14,96 26,104 Q38,97 50,104 Q58,98 66,104 L64,108 Q32,114 0,108 Z" fill="#f8fafc" opacity="0.92" />
+
+              <!-- Capa superior de ramas -->
+              <path d="M32,0 L6,58 Q32,64 58,58 Z" fill="#15803d" stroke="#0f3f24" stroke-width="1.2" stroke-linejoin="round" />
+              <!-- Copete de nieve en la punta -->
+              <path d="M32,0 L16,36 Q24,40 32,34 Q40,40 48,36 Z" fill="#f8fafc" opacity="0.95" />
+
+              <!-- Guirnalda dorada sutil -->
+              <path d="M10,82 Q32,96 54,82 M2,126 Q32,142 62,126" fill="none" stroke="#fde047" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.7" />
+
+              <!-- Lucecitas navideñas -->
+              <g filter="url(#fairyGlow)">
+                <circle class="bulb" cx="22" cy="78" r="4" fill="#fde047" />
+                <circle class="bulb" cx="44" cy="96" r="4" fill="#f87171" />
+                <circle class="bulb" cx="18" cy="126" r="4" fill="#38bdf8" />
+                <circle class="bulb" cx="48" cy="138" r="4" fill="#fde047" />
+                <circle class="bulb" cx="30" cy="48" r="3.4" fill="#f87171" />
+                <circle class="bulb" cx="32" cy="112" r="3.6" fill="#34d399" />
+              </g>
+            </g>
+
+            <!-- Pino derecho -->
+            <g transform="translate(535, 185)">
+              <!-- Sombra suave en la nieve -->
+              <ellipse cx="30" cy="176" rx="42" ry="8" fill="#0f172a" opacity="0.28" />
+
+              <!-- Tronco con borde y textura -->
+              <rect x="21" y="138" width="18" height="38" rx="3" fill="#4a2818" stroke="#29150b" stroke-width="1.5" />
+              <line x1="26" y1="142" x2="26" y2="172" stroke="#7c4a2d" stroke-width="2" opacity="0.45" />
+
+              <!-- Capa inferior -->
+              <path d="M30,70 L-14,144 Q30,152 74,144 Z" fill="#0f3f24" stroke="#092616" stroke-width="1.2" stroke-linejoin="round" />
+              <path d="M30,70 L-8,140 Q30,146 68,140 Z" fill="#14532d" />
+              <path d="M-12,142 Q6,135 18,142 Q30,136 44,142 Q58,135 72,142 L70,146 Q30,152 -10,146 Z" fill="#f8fafc" opacity="0.92" />
+
+              <!-- Capa media -->
+              <path d="M30,32 L-4,98 Q30,106 64,98 Z" fill="#14532d" stroke="#092616" stroke-width="1.2" stroke-linejoin="round" />
+              <path d="M30,32 L2,94 Q30,100 58,94 Z" fill="#166534" />
+              <path d="M-2,96 Q12,89 24,96 Q36,90 48,96 Q56,90 62,96 L60,100 Q30,106 0,100 Z" fill="#f8fafc" opacity="0.92" />
+
+              <!-- Capa superior -->
+              <path d="M30,0 L6,52 Q30,58 54,52 Z" fill="#15803d" stroke="#0f3f24" stroke-width="1.2" stroke-linejoin="round" />
+              <path d="M30,0 L15,32 Q22,36 30,30 Q38,36 45,32 Z" fill="#f8fafc" opacity="0.95" />
+
+              <!-- Guirnalda dorada sutil -->
+              <path d="M8,76 Q30,90 52,76 M0,118 Q30,134 60,118" fill="none" stroke="#fde047" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.7" />
+
+              <!-- Lucecitas navideñas -->
+              <g filter="url(#fairyGlow)">
+                <circle class="bulb" cx="38" cy="68" r="4" fill="#fde047" />
+                <circle class="bulb" cx="18" cy="98" r="4" fill="#34d399" />
+                <circle class="bulb" cx="44" cy="126" r="4" fill="#f87171" />
+                <circle class="bulb" cx="28" cy="42" r="3.4" fill="#38bdf8" />
+                <circle class="bulb" cx="16" cy="128" r="3.6" fill="#fde047" />
+              </g>
+            </g>
+
+            
+            <!-- Montón de nieve que se va acumulando solito y sin avisar -->
+            <g class="snow-pile-grow" opacity="0.94">
+              <path
+                d="M-20,390 Q120,350 280,372 Q460,342 640,368 Q780,355 860,390 Z"
+                fill="#e0f2fe"
+              />
+              <path
+                d="M-20,395 Q160,366 360,382 Q560,362 760,384 L860,395 Z"
+                fill="#f8fafc"
+              />
+            </g>
+<!-- Estructura de la casita (puerta y Chimmy incluidos dentro del grupo) -->
+            <g transform="translate(155, 65)">
+              <defs>
+                <!-- Luz cálida interior de las ventanas -->
+                <radialGradient id="house-win-glow" cx="50%" cy="50%" r="60%">
+                  <stop offset="0%" stop-color="#fffbeb" />
+                  <stop offset="65%" stop-color="#fde68a" />
+                  <stop offset="100%" stop-color="#f59e0b" />
+                </radialGradient>
+              </defs>
+
+              <!-- Sombra proyectada en la nieve -->
+              <ellipse cx="185" cy="312" rx="168" ry="12" fill="#0f172a" opacity="0.28" />
+
+              <!-- Chimenea con ladrillos y humito -->
+              <g>
+                <!-- Humo suave -->
+                <circle cx="292" cy="-2" r="8" fill="#f1f5f9" opacity="0.32" />
+                <circle cx="304" cy="-16" r="10.5" fill="#f1f5f9" opacity="0.22" />
+                <circle cx="318" cy="-32" r="13" fill="#f1f5f9" opacity="0.14" />
+
+                <!-- Cuerpo de la chimenea -->
+                <rect
+                  x="268"
+                  y="22"
+                  width="44"
+                  height="84"
+                  rx="4"
+                  fill="#6b3e26"
+                  stroke="#3b1d0e"
+                  stroke-width="1.8"
+                />
+                <!-- Ladrillos sutiles -->
+                <g fill="#4a2818" opacity="0.5">
+                  <rect x="272" y="34" width="16" height="8" rx="1.5" />
+                  <rect x="292" y="34" width="16" height="8" rx="1.5" />
+                  <rect x="280" y="48" width="18" height="8" rx="1.5" />
+                  <rect x="272" y="62" width="15" height="8" rx="1.5" />
+                  <rect x="291" y="62" width="17" height="8" rx="1.5" />
+                </g>
+                <!-- Borde y nieve en la chimenea -->
+                <rect x="262" y="16" width="56" height="12" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+                <path d="M262,22 Q276,28 290,22 Q304,28 318,22 L318,19 L262,19 Z" fill="#e2e8f0" />
+              </g>
+
+              <!-- Pared principal roja -->
+              <rect
+                x="35"
+                y="142"
+                width="300"
+                height="168"
+                rx="10"
+                fill="#991b1b"
+                stroke="#7f1d1d"
+                stroke-width="2"
+              />
+              <!-- Tablones horizontales sutiles de madera -->
+              <g stroke="#7f1d1d" stroke-width="1.4" opacity="0.45">
+                <line x1="37" y1="172" x2="333" y2="172" />
+                <line x1="37" y1="202" x2="333" y2="202" />
+                <line x1="37" y1="232" x2="333" y2="232" />
+                <line x1="37" y1="262" x2="333" y2="262" />
+                <line x1="37" y1="292" x2="333" y2="292" />
+              </g>
+              <!-- Base de piedra inferior -->
+              <rect x="33" y="294" width="304" height="18" rx="4" fill="#475569" stroke="#1e293b" stroke-width="1.5" />
+              <rect x="37" y="296" width="296" height="4" rx="2" fill="#94a3b8" opacity="0.3" />
+
+              <!-- Sombra proyectada por el techo sobre la pared -->
+              <polygon points="35,160 335,160 335,180 35,180" fill="#450a0a" opacity="0.38" />
+
+              <!-- Techo de madera -->
+              <polygon points="0,154 185,12 370,154" fill="#47281c" stroke="#29150b" stroke-width="2" stroke-linejoin="round" />
+
+              <!-- Capa gruesa de nieve sobre el techo -->
+              <path
+                d="M-10,158 L185,4 L380,158 L354,176 Q312,158 270,174 Q228,158 185,176 Q142,158 100,174 Q58,158 16,176 Z"
+                fill="#f8fafc"
+                stroke="#cbd5e1"
+                stroke-width="1.2"
+                stroke-linejoin="round"
+              />
+              <!-- Sombra suave azulada en la nieve del techo -->
+              <path
+                d="M16,174 Q58,156 100,172 Q142,156 185,174 Q228,156 270,172 Q312,156 354,174 L350,164 Q270,148 185,166 Q100,148 20,164 Z"
+                fill="#dbeafe"
+                opacity="0.7"
+              />
+
+              <!-- Guirnalda de pino verde y lucecitas navideñas -->
+              <path
+                d="M18,166 Q185,148 352,166"
+                fill="none"
+                stroke="#14532d"
+                stroke-width="5.5"
+                stroke-linecap="round"
+              />
+              <path
+                d="M18,166 Q185,148 352,166"
+                fill="none"
+                stroke="#16a34a"
+                stroke-width="2.5"
+                stroke-dasharray="5 6"
+                stroke-linecap="round"
+                opacity="0.75"
+              />
+              <g filter="url(#fairyGlow)">
+                <circle class="bulb" cx="38" cy="164" r="4.8" fill="#fde047" />
+                <circle class="bulb" cx="82" cy="160" r="4.8" fill="#f87171" />
+                <circle class="bulb" cx="128" cy="157" r="4.8" fill="#34d399" />
+                <circle class="bulb" cx="185" cy="156" r="5.4" fill="#fde047" />
+                <circle class="bulb" cx="242" cy="157" r="4.8" fill="#60a5fa" />
+                <circle class="bulb" cx="288" cy="160" r="4.8" fill="#f87171" />
+                <circle class="bulb" cx="332" cy="164" r="4.8" fill="#fde047" />
+              </g>
+
+              <!-- Ventana izquierda cálida -->
+              <g>
+                <rect x="64" y="192" width="58" height="58" rx="8" fill="url(#house-win-glow)" stroke="#fff7ed" stroke-width="5" />
+                <!-- Reflejo sutil en el cristal -->
+                <polygon points="70,196 86,196 72,226 68,214" fill="#ffffff" opacity="0.32" />
+                <line x1="93" y1="192" x2="93" y2="250" stroke="#7c2d12" stroke-width="3.5" />
+                <line x1="64" y1="221" x2="122" y2="221" stroke="#7c2d12" stroke-width="3.5" />
+                <!-- Alféizar con nieve -->
+                <rect x="57" y="249" width="72" height="9" rx="3" fill="#5c331e" stroke="#3b1d0e" stroke-width="1.2" />
+                <path d="M58,249 Q78,243 93,249 Q110,243 128,249 Z" fill="#f8fafc" />
+              </g>
+
+              <!-- Ventana derecha cálida -->
+              <g>
+                <rect x="248" y="192" width="58" height="58" rx="8" fill="url(#house-win-glow)" stroke="#fff7ed" stroke-width="5" />
+                <!-- Reflejo sutil en el cristal -->
+                <polygon points="254,196 270,196 256,226 252,214" fill="#ffffff" opacity="0.32" />
+                <line x1="277" y1="192" x2="277" y2="250" stroke="#7c2d12" stroke-width="3.5" />
+                <line x1="248" y1="221" x2="306" y2="221" stroke="#7c2d12" stroke-width="3.5" />
+                <!-- Alféizar con nieve -->
+                <rect x="241" y="249" width="72" height="9" rx="3" fill="#5c331e" stroke="#3b1d0e" stroke-width="1.2" />
+                <path d="M242,249 Q262,243 277,249 Q294,243 312,249 Z" fill="#f8fafc" />
+              </g>
+
+              <!-- Puerta interactiva (ahora SÍ está dentro de la casita) -->
+              <g id="knock-door-svg" class="door-click">
+                <!-- Sombra interior / marco de madera oscuro -->
+                <rect
+                  x="144"
+                  y="188"
+                  width="82"
+                  height="122"
+                  rx="41"
+                  fill="#451a03"
+                />
+
+                <!-- Hoja principal de la puerta con borde dorado -->
+                <rect
+                  x="148"
+                  y="192"
+                  width="74"
+                  height="118"
+                  rx="37"
+                  fill="#7c2d12"
+                  stroke="#fcd34d"
+                  stroke-width="3.5"
+                />
+
+                <!-- Relieve interior / tablones verticales de madera -->
+                <rect
+                  x="154"
+                  y="198"
+                  width="62"
+                  height="106"
+                  rx="31"
+                  fill="#6c250e"
+                  opacity="0.55"
+                />
+                <g stroke="#451a03" stroke-width="1.3" opacity="0.65">
+                  <line x1="168" y1="196" x2="168" y2="306" />
+                  <line x1="185" y1="194" x2="185" y2="306" />
+                  <line x1="202" y1="196" x2="202" y2="306" />
+                </g>
+
+                <!-- Sombra de la corona sobre la puerta -->
+                <circle cx="185" cy="234" r="17" fill="#29150b" opacity="0.38" />
+
+                <!-- Corona navideña frondosa en capas -->
+                <circle
+                  cx="185"
+                  cy="232"
+                  r="15"
+                  fill="none"
+                  stroke="#0f3f24"
+                  stroke-width="8.5"
+                />
+                <circle
+                  cx="185"
+                  cy="232"
+                  r="15"
+                  fill="none"
+                  stroke="#15803d"
+                  stroke-width="6"
+                  stroke-dasharray="4 3"
+                />
+                <circle
+                  cx="185"
+                  cy="232"
+                  r="15"
+                  fill="none"
+                  stroke="#16a34a"
+                  stroke-width="2.5"
+                  stroke-dasharray="3 6"
+                  opacity="0.8"
+                />
+                <!-- Bolitas doradas y bayas rojas en la corona -->
+                <circle cx="171" cy="232" r="2" fill="#facc15" />
+                <circle cx="199" cy="232" r="2" fill="#facc15" />
+                <circle cx="185" cy="247" r="2" fill="#facc15" />
+                <circle cx="174" cy="222" r="1.6" fill="#dc2626" />
+                <circle cx="196" cy="222" r="1.6" fill="#dc2626" />
+                <circle cx="175" cy="242" r="1.6" fill="#dc2626" />
+                <circle cx="195" cy="242" r="1.6" fill="#dc2626" />
+
+                <!-- Lazo rojo en la parte superior de la corona -->
+                <g transform="translate(185, 217)">
+                  <path d="M-2,2 L-6,9 L-2,8 L0,3 Z" fill="#b91c1c" />
+                  <path d="M2,2 L6,9 L2,8 L0,3 Z" fill="#b91c1c" />
+                  <path d="M0,0 C-6,-6 -12,-3 -9,2 C-7,5 -3,3 0,0 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8" />
+                  <path d="M0,0 C6,-6 12,-3 9,2 C7,5 3,3 0,0 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8" />
+                  <circle cx="0" cy="0" r="2.4" fill="#ef4444" stroke="#7f1d1d" stroke-width="0.7" />
+                </g>
+
+                <!-- Picaporte / manija dorada con relieve y reflejo -->
+                <circle cx="206" cy="265.5" r="5.5" fill="#451a03" opacity="0.45" />
+                <circle cx="206" cy="264" r="5" fill="#f59e0b" stroke="#b45309" stroke-width="1" />
+                <circle cx="206" cy="264" r="3.4" fill="#fde047" />
+                <circle cx="204.7" cy="262.7" r="1.1" fill="#ffffff" opacity="0.8" />
+
+                <!-- Escalón / umbral inferior con un poquito de nieve -->
+                <rect x="140" y="305" width="90" height="8" rx="3" fill="#475569" stroke="#1e293b" stroke-width="1.2" />
+                <path d="M142,305 Q162,301 185,305 Q208,301 228,305 Z" fill="#f8fafc" opacity="0.85" />
+              </g>
+
+              <!-- Chimmy afuera saludando (ahora SÍ está alineado con la casita) -->
+              <g transform="translate(86, 232)">
+                <!-- Sombra suave en la nieve -->
+                <ellipse
+                  cx="26"
+                  cy="76"
+                  rx="22"
+                  ry="5.5"
+                  fill="#0f172a"
+                  opacity="0.34"
+                />
+
+                <!-- Piernitas cortitas -->
+                <ellipse cx="18" cy="73" rx="6" ry="4" fill="#facc15" stroke="#ca8a04" stroke-width="1.4" />
+                <ellipse cx="34" cy="73" rx="6" ry="4" fill="#facc15" stroke="#ca8a04" stroke-width="1.4" />
+
+                <!-- Orejitas negras caídas y suaves -->
+                <ellipse
+                  cx="6"
+                  cy="34"
+                  rx="7.5"
+                  ry="13.5"
+                  transform="rotate(20 6 34)"
+                  fill="#1c1917"
+                  stroke="#09090b"
+                  stroke-width="1"
+                />
+                <ellipse
+                  cx="46"
+                  cy="34"
+                  rx="7.5"
+                  ry="13.5"
+                  transform="rotate(-20 46 34)"
+                  fill="#1c1917"
+                  stroke="#09090b"
+                  stroke-width="1"
+                />
+
+                <!-- Bracito derecho levantado saludando -->
+                <path
+                  d="M39,50 Q52,44 52,33"
+                  fill="none"
+                  stroke="#ca8a04"
+                  stroke-width="10"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M39,50 Q52,44 52,33"
+                  fill="none"
+                  stroke="#facc15"
+                  stroke-width="7.2"
+                  stroke-linecap="round"
+                />
+
+                <!-- Bracito izquierdo relajado -->
+                <path
+                  d="M13,51 Q5,56 7,63"
+                  fill="none"
+                  stroke="#ca8a04"
+                  stroke-width="9.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M13,51 Q5,56 7,63"
+                  fill="none"
+                  stroke="#facc15"
+                  stroke-width="6.8"
+                  stroke-linecap="round"
+                />
+
+                <!-- Cuerpo con su hoodie amarillo -->
+                <path
+                  d="M12,44 Q26,38 40,44 L42,71 Q26,77 10,71 Z"
+                  fill="#facc15"
+                  stroke="#ca8a04"
+                  stroke-width="1.6"
+                />
+                <!-- Cordones del hoodie -->
+                <line x1="22" y1="48" x2="21" y2="57" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" />
+                <line x1="30" y1="48" x2="31" y2="57" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="21" cy="57.5" r="1.3" fill="#ca8a04" />
+                <circle cx="31" cy="57.5" r="1.3" fill="#ca8a04" />
+
+                <!-- Bufanda roja navideña -->
+                <path
+                  d="M12,43 Q26,48 40,43 Q41,47 38,49 Q26,53 14,49 Q11,47 12,43 Z"
+                  fill="#dc2626"
+                  stroke="#991b1b"
+                  stroke-width="1.2"
+                />
+                <path d="M31,47 L36,61 L29,60 L26,48 Z" fill="#b91c1c" stroke="#7f1d1d" stroke-width="1" />
+
+                <!-- Cabeza con capucha amarilla -->
+                <circle
+                  cx="26"
+                  cy="29"
+                  r="20"
+                  fill="#facc15"
+                  stroke="#ca8a04"
+                  stroke-width="1.6"
+                />
+
+                <!-- Carita blanca tierna -->
+                <ellipse cx="26" cy="32.5" rx="14.5" ry="12" fill="#fff" />
+
+                <!-- Mejillas rosaditas -->
+                <ellipse cx="16.5" cy="34.5" rx="2.8" ry="1.8" fill="#fda4af" opacity="0.65" />
+                <ellipse cx="35.5" cy="34.5" rx="2.8" ry="1.8" fill="#fda4af" opacity="0.65" />
+
+                <!-- Gorro de Santa con volumen -->
+                <path
+                  d="M10,18 Q25,-6 47,12 L38,20 Q26,12 10,18 Z"
+                  fill="#dc2626"
+                  stroke="#991b1b"
+                  stroke-width="1.2"
+                  stroke-linejoin="round"
+                />
+                <rect
+                  x="8.5"
+                  y="14"
+                  width="36"
+                  height="7.5"
+                  rx="3.8"
+                  fill="#fffbf2"
+                  stroke="#e2e8f0"
+                  stroke-width="1"
+                />
+                <circle cx="48" cy="12" r="5" fill="#fffbf2" stroke="#e2e8f0" stroke-width="1" />
+
+                <!-- Ojitos negros brillantes -->
+                <circle cx="20" cy="29.5" r="2.4" fill="#1c1917" />
+                <circle cx="32" cy="29.5" r="2.4" fill="#1c1917" />
+                <circle cx="19.3" cy="28.6" r="0.85" fill="#ffffff" />
+                <circle cx="31.3" cy="28.6" r="0.85" fill="#ffffff" />
+
+                <!-- Naricita y sonrisa feliz -->
+                <ellipse cx="26" cy="33.5" rx="1.9" ry="1.3" fill="#1c1917" />
+                <path
+                  d="M22,37.5 Q26,41.5 30,37.5"
+                  fill="none"
+                  stroke="#1c1917"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                />
+              </g>
+            </g>
+            
+
+           <!-- Cercado decorativo (mejorado con textura de madera, nieve y guirnalda) -->
+            <g>
+              <!-- Sombras suaves sobre la nieve -->
+              <ellipse cx="93" cy="375" rx="56" ry="5" fill="#0f172a" opacity="0.28" />
+              <ellipse cx="587" cy="375" rx="56" ry="5" fill="#0f172a" opacity="0.28" />
+
+              <!-- Cerca izquierda -->
+              <g>
+                <!-- Travesaños horizontales (inferior y superior) -->
+                <rect x="40" y="358" width="106" height="7" rx="2.5" fill="#633820" stroke="#3b1d0e" stroke-width="1.3" />
+                <rect x="40" y="340" width="106" height="7" rx="2.5" fill="#7c4a2d" stroke="#3b1d0e" stroke-width="1.3" />
+                <line x1="42" y1="342" x2="144" y2="342" stroke="#a06844" stroke-width="1.2" opacity="0.55" />
+
+                <!-- Postes verticales con punta tipo estaca -->
+                <g fill="#7c4a2d" stroke="#3b1d0e" stroke-width="1.4" stroke-linejoin="round">
+                  <path d="M46,374 L46,332 Q52,324 58,332 L58,374 Z" />
+                  <path d="M86,374 L86,332 Q92,324 98,332 L98,374 Z" />
+                  <path d="M126,374 L126,332 Q132,324 138,332 L138,374 Z" />
+                </g>
+
+                <!-- Brillo lateral sutil en la madera -->
+                <g stroke="#a06844" stroke-width="1.5" opacity="0.48" stroke-linecap="round">
+                  <line x1="49" y1="335" x2="49" y2="371" />
+                  <line x1="89" y1="335" x2="89" y2="371" />
+                  <line x1="129" y1="335" x2="129" y2="371" />
+                </g>
+
+                <!-- Nieve acumulada en las puntas y barra superior -->
+                <g fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.6">
+                  <path d="M45,333 Q52,324 59,333 Q52,336 45,333 Z" />
+                  <path d="M85,333 Q92,324 99,333 Q92,336 85,333 Z" />
+                  <path d="M125,333 Q132,324 139,333 Q132,336 125,333 Z" />
+                  <path d="M59,340 Q72,336 85,340 Z" />
+                  <path d="M99,340 Q112,336 125,340 Z" />
+                </g>
+
+                <!-- Guirnalda de pino colgando -->
+                <path
+                  d="M46,342 Q72,354 92,342 Q112,354 138,342"
+                  fill="none"
+                  stroke="#14532d"
+                  stroke-width="4.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M46,342 Q72,354 92,342 Q112,354 138,342"
+                  fill="none"
+                  stroke="#16a34a"
+                  stroke-width="2"
+                  stroke-dasharray="4 5"
+                  stroke-linecap="round"
+                  opacity="0.85"
+                />
+              </g>
+
+              <!-- Cerca derecha -->
+              <g>
+                <!-- Travesaños horizontales -->
+                <rect x="534" y="358" width="106" height="7" rx="2.5" fill="#633820" stroke="#3b1d0e" stroke-width="1.3" />
+                <rect x="534" y="340" width="106" height="7" rx="2.5" fill="#7c4a2d" stroke="#3b1d0e" stroke-width="1.3" />
+                <line x1="536" y1="342" x2="638" y2="342" stroke="#a06844" stroke-width="1.2" opacity="0.55" />
+
+                <!-- Postes verticales con punta tipo estaca -->
+                <g fill="#7c4a2d" stroke="#3b1d0e" stroke-width="1.4" stroke-linejoin="round">
+                  <path d="M542,374 L542,332 Q548,324 554,332 L554,374 Z" />
+                  <path d="M582,374 L582,332 Q588,324 594,332 L594,374 Z" />
+                  <path d="M622,374 L622,332 Q628,324 634,332 L634,374 Z" />
+                </g>
+
+                <!-- Brillo lateral sutil en la madera -->
+                <g stroke="#a06844" stroke-width="1.5" opacity="0.48" stroke-linecap="round">
+                  <line x1="545" y1="335" x2="545" y2="371" />
+                  <line x1="585" y1="335" x2="585" y2="371" />
+                  <line x1="625" y1="335" x2="625" y2="371" />
+                </g>
+
+                <!-- Nieve acumulada en las puntas y barra superior -->
+                <g fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.6">
+                  <path d="M541,333 Q548,324 555,333 Q548,336 541,333 Z" />
+                  <path d="M581,333 Q588,324 595,333 Q588,336 581,333 Z" />
+                  <path d="M621,333 Q628,324 635,333 Q628,336 621,333 Z" />
+                  <path d="M555,340 Q568,336 581,340 Z" />
+                  <path d="M595,340 Q608,336 621,340 Z" />
+                </g>
+
+                <!-- Guirnalda de pino colgando -->
+                <path
+                  d="M542,342 Q568,354 588,342 Q608,354 634,342"
+                  fill="none"
+                  stroke="#14532d"
+                  stroke-width="4.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M542,342 Q568,354 588,342 Q608,354 634,342"
+                  fill="none"
+                  stroke="#16a34a"
+                  stroke-width="2"
+                  stroke-dasharray="4 5"
+                  stroke-linecap="round"
+                  opacity="0.85"
+                />
+              </g>
+
+              <!-- Lucecitas navideñas en ambas cercas -->
+              <g filter="url(#fairyGlow)">
+                <circle class="bulb" cx="62" cy="347" r="3.6" fill="#fde047" />
+                <circle class="bulb" cx="76" cy="349" r="3.6" fill="#f87171" />
+                <circle class="bulb" cx="104" cy="349" r="3.6" fill="#34d399" />
+                <circle class="bulb" cx="120" cy="347" r="3.6" fill="#fde047" />
+
+                <circle class="bulb" cx="558" cy="347" r="3.6" fill="#34d399" />
+                <circle class="bulb" cx="574" cy="349" r="3.6" fill="#fde047" />
+                <circle class="bulb" cx="600" cy="349" r="3.6" fill="#f87171" />
+                <circle class="bulb" cx="618" cy="347" r="3.6" fill="#fde047" />
+              </g>
+            </g>
+          </svg>
+
+          <button
+            id="open-interior-btn"
+            class="btn-primary knock-btn"
+            type="button"
+          >
+            🚪 Toca la puerta para entrar
+          </button>
+        </section>
+
+        <!-- Barra lateral: Reproductor de 4 pistas MP3 -->
+        <aside class="sidebar">
+          <section
+            class="glass-panel music-card"
+            aria-label="Reproductor de música navideña"
+          >
+            <div class="card-head">
+              <h2>🎵 Música Navideña</h2>
+              <span id="track-index" class="mini-pill">1 / 4</span>
+            </div>
+
+            <div class="player-row">
+              <div id="vinyl" class="vinyl-disc">
+                <div class="vinyl-core"></div>
+              </div>
+              <div class="track-info">
+                <div id="track-title" class="track-title">
+                  BTS — Jingle Bell Rock
+                </div>
+                <div id="track-artist" class="track-artist">
+                  Especial para Lily 🎄
+                </div>
+              </div>
+            </div>
+
+            <input
+              id="progress-bar"
+              class="range-bar"
+              type="range"
+              min="0"
+              max="100"
+              value="0"
+              aria-label="Progreso"
+            />
+
+            <div class="player-controls">
+              <button
+                id="prev-btn"
+                class="ctrl-icon"
+                type="button"
+                title="Anterior"
+              >
+                ⏮
+              </button>
+              <button
+                id="play-btn"
+                class="ctrl-icon play-main"
+                type="button"
+                title="Reproducir o pausar"
+              >
+                ▶
+              </button>
+              <button
+                id="next-btn"
+                class="ctrl-icon"
+                type="button"
+                title="Siguiente"
+              >
+                ⏭
+              </button>
+              <input
+                id="volume-bar"
+                class="vol-bar"
+                type="range"
+                min="0"
+                max="1"
+                step="0.05"
+                value="0.55"
+                aria-label="Volumen"
+              />
+            </div>
+
+            <div class="track-list">
+              <!-- Elemento de audio que reproduce tus archivos 1.mp3 a 4.mp3 -->
+              <audio id="audio-player" preload="auto"></audio>
+              <button class="track-item active" data-index="0" type="button">
+                🎶 BTS — Jingle Bell Rock
+              </button>
+              <button class="track-item" data-index="1" type="button">
+                🎶 Jimin & Jungkook — Christmas Day
+              </button>
+              <button class="track-item" data-index="2" type="button">
+                🎶 BTS— Feliz Navidad
+              </button>
+              <button class="track-item" data-index="3" type="button">
+                🎶 BTS — Santa Claus Is Comin' To Town
+              </button>
+            </div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <!-- =========================================================
+         PARTE 3: INTERIOR DE LA CASA (10 OBJETOS INTERACTIVOS)
+         ========================================================= -->
+    <div
+      id="interior-modal"
+      class="interior-overlay hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Interior de la Casa de Chimmy"
+    >
+      <div class="interior-room">
+        <header class="interior-top">
+          <div id="interior-progress" class="badge-pill">
+            🎁 0/10 mensajes descubiertos
+          </div>
+          <div class="interior-actions">
+            <button id="interior-reset-btn" class="tool-btn" type="button">
+              ↺ Reiniciar
+            </button>
+            <button
+              id="close-interior-btn"
+              class="tool-btn danger"
+              type="button"
+            >
+              🚪 Salir afuera
+            </button>
+          </div>
+        </header>
+
+        <svg
+          viewBox="0 0 1200 680"
+          class="interior-svg"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          <defs>
+            <linearGradient id="wood-wall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5c331e" />
+              <stop offset="100%" stop-color="#3a1e11" />
+            </linearGradient>
+            <linearGradient id="wood-floor" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7c4a2d" />
+              <stop offset="100%" stop-color="#4a2818" />
+            </linearGradient>
+            <filter id="intGlow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="3.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Paredes de madera y piso -->
+          <rect width="1200" height="490" fill="url(#wood-wall)" />
+          <g stroke="#2a150b" stroke-width="2" opacity="0.45">
+            <line x1="120" y1="0" x2="120" y2="490" />
+            <line x1="240" y1="0" x2="240" y2="490" />
+            <line x1="360" y1="0" x2="360" y2="490" />
+            <line x1="480" y1="0" x2="480" y2="490" />
+            <line x1="600" y1="0" x2="600" y2="490" />
+            <line x1="720" y1="0" x2="720" y2="490" />
+            <line x1="840" y1="0" x2="840" y2="490" />
+            <line x1="960" y1="0" x2="960" y2="490" />
+            <line x1="1080" y1="0" x2="1080" y2="490" />
+          </g>
+          <rect width="1200" height="28" fill="#2b160c" />
+          <rect y="490" width="1200" height="190" fill="url(#wood-floor)" />
+
+          <!-- Guirnalda superior -->
+          <path
+            d="M0,34 Q300,96 600,36 T1200,34"
+            fill="none"
+            stroke="#15803d"
+            stroke-width="12"
+          />
+          <g filter="url(#intGlow)">
+            <circle class="bulb" cx="110" cy="52" r="5" fill="#fde047" />
+            <circle class="bulb" cx="220" cy="64" r="5" fill="#fef08a" />
+            <circle class="bulb" cx="350" cy="60" r="5" fill="#fde047" />
+            <circle class="bulb" cx="480" cy="46" r="5" fill="#fef08a" />
+            <circle class="bulb" cx="720" cy="46" r="5" fill="#fde047" />
+            <circle class="bulb" cx="850" cy="60" r="5" fill="#fef08a" />
+            <circle class="bulb" cx="980" cy="64" r="5" fill="#fde047" />
+            <circle class="bulb" cx="1090" cy="52" r="5" fill="#fef08a" />
+          </g>
+          <g fill="#dc2626">
+            <circle cx="300" cy="66" r="7" />
+            <path d="M300,66 L284,56 L284,76 Z" />
+            <path d="M300,66 L316,56 L316,76 Z" />
+            <circle cx="900" cy="66" r="7" />
+            <path d="M900,66 L884,56 L884,76 Z" />
+            <path d="M900,66 L916,56 L916,76 Z" />
+          </g>
+
+          <!-- Alfombra y sillón (mejorados y más acogedores) -->
+          <!-- Alfombra -->
+          <g>
+            <!-- Sombra suave bajo la alfombra -->
+            <ellipse
+              cx="600"
+              cy="594"
+              rx="390"
+              ry="58"
+              fill="#29150b"
+              opacity="0.35"
+            />
+            <!-- Base principal roja oscura -->
+            <ellipse
+              cx="600"
+              cy="590"
+              rx="385"
+              ry="56"
+              fill="#7f1d1d"
+              stroke="#450a0a"
+              stroke-width="2"
+            />
+            <!-- Capa interior roja cálida -->
+            <ellipse cx="600" cy="590" rx="362" ry="49" fill="#991b1b" />
+            <!-- Borde dorado sólido y costura decorativa -->
+            <ellipse
+              cx="600"
+              cy="590"
+              rx="350"
+              ry="46"
+              fill="none"
+              stroke="#fbbf24"
+              stroke-width="2.2"
+              opacity="0.85"
+            />
+            <ellipse
+              cx="600"
+              cy="590"
+              rx="336"
+              ry="41"
+              fill="none"
+              stroke="#fde68a"
+              stroke-width="2.8"
+              stroke-dasharray="10 8"
+            />
+            <!-- Detalle central sutil -->
+            <ellipse
+              cx="600"
+              cy="590"
+              rx="220"
+              ry="26"
+              fill="#7f1d1d"
+              opacity="0.32"
+            />
+          </g>
+
+          <!-- Sillón acogedor -->
+          <g transform="translate(765, 298)">
+            <!-- Sombra en el piso -->
+            <ellipse
+              cx="45"
+              cy="158"
+              rx="48"
+              ry="8"
+              fill="#29150b"
+              opacity="0.38"
+            />
+
+            <!-- Patitas de madera -->
+            <rect
+              x="11"
+              y="138"
+              width="12"
+              height="22"
+              rx="3"
+              fill="#4a2818"
+              stroke="#29150b"
+              stroke-width="1.5"
+            />
+            <rect
+              x="67"
+              y="138"
+              width="12"
+              height="22"
+              rx="3"
+              fill="#4a2818"
+              stroke="#29150b"
+              stroke-width="1.5"
+            />
+
+            <!-- Respaldo alto acolchado -->
+            <rect
+              x="7"
+              y="14"
+              width="76"
+              height="74"
+              rx="20"
+              fill="#7f1d1d"
+              stroke="#450a0a"
+              stroke-width="1.8"
+            />
+            <rect x="12" y="19" width="66" height="62" rx="16" fill="#991b1b" />
+            <!-- Botones de capitoné en el respaldo -->
+            <circle cx="30" cy="40" r="2.6" fill="#450a0a" opacity="0.7" />
+            <circle cx="60" cy="40" r="2.6" fill="#450a0a" opacity="0.7" />
+            <circle cx="45" cy="58" r="2.6" fill="#450a0a" opacity="0.7" />
+
+            <!-- Base del sillón -->
+            <rect
+              x="0"
+              y="66"
+              width="90"
+              height="78"
+              rx="16"
+              fill="#7f1d1d"
+              stroke="#450a0a"
+              stroke-width="1.8"
+            />
+
+            <!-- Cojín del asiento mullido -->
+            <rect
+              x="12"
+              y="84"
+              width="66"
+              height="28"
+              rx="10"
+              fill="#b91c1c"
+              stroke="#7f1d1d"
+              stroke-width="1.4"
+            />
+            <path
+              d="M18,90 Q45,86 72,90"
+              fill="none"
+              stroke="#fca5a5"
+              stroke-width="2"
+              opacity="0.35"
+              stroke-linecap="round"
+            />
+
+            <!-- Almohada / cojín navideño crema con detalle dorado -->
+            <g transform="translate(26, 62) rotate(-10)">
+              <rect
+                x="0"
+                y="0"
+                width="34"
+                height="26"
+                rx="7"
+                fill="#fffbf2"
+                stroke="#d97706"
+                stroke-width="1.4"
+              />
+              <line
+                x1="6"
+                y1="13"
+                x2="28"
+                y2="13"
+                stroke="#dc2626"
+                stroke-width="2"
+                stroke-dasharray="4 3"
+                opacity="0.8"
+              />
+            </g>
+
+            <!-- Mantita doblada en el brazo derecho -->
+            <path
+              d="M72,62 Q84,58 92,66 L94,104 Q84,108 76,102 Z"
+              fill="#fef3c7"
+              stroke="#b45309"
+              stroke-width="1.3"
+            />
+            <line
+              x1="76"
+              y1="92"
+              x2="93"
+              y2="92"
+              stroke="#dc2626"
+              stroke-width="2"
+              opacity="0.7"
+            />
+          </g>
+          <!-- Ventana nevada (mejorada con cielo, pinos, luna y alféizar) -->
+          <g transform="translate(915, 98)">
+            <defs>
+              <!-- Recorte con forma de arco para que todo quede dentro del vidrio -->
+              <clipPath id="win-arch-clip">
+                <path d="M0,195 L0,85 Q0,0 100,0 Q200,0 200,85 L200,195 Z" />
+              </clipPath>
+              <!-- Degradado del cielo nocturno -->
+              <linearGradient id="win-sky-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#091532" />
+                <stop offset="55%" stop-color="#172554" />
+                <stop offset="100%" stop-color="#254175" />
+              </linearGradient>
+              <!-- Brillo suave de la luna -->
+              <radialGradient id="win-moon-halo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.7" />
+                <stop offset="100%" stop-color="#fef9c3" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- Sombra de la ventana en la pared -->
+            <path
+              d="M-6,204 L-6,88 Q-6,-6 100,-6 Q206,-6 206,88 L206,204 Z"
+              fill="#29150b"
+              opacity="0.38"
+            />
+
+            <!-- Contenido recortado dentro del vidrio -->
+            <g clip-path="url(#win-arch-clip)">
+              <!-- Cielo nocturno -->
+              <rect
+                x="0"
+                y="0"
+                width="200"
+                height="195"
+                fill="url(#win-sky-grad)"
+              />
+
+              <!-- Luna con halo cálido -->
+              <circle cx="144" cy="54" r="34" fill="url(#win-moon-halo)" />
+              <circle cx="144" cy="54" r="17" fill="#fef9c3" />
+              <circle cx="139" cy="50" r="3.5" fill="#fde68a" opacity="0.45" />
+              <circle cx="150" cy="58" r="2.2" fill="#fde68a" opacity="0.4" />
+
+              <!-- Estrellitas -->
+              <g fill="#ffffff">
+                <circle cx="48" cy="46" r="2.2" opacity="0.9" />
+                <circle cx="82" cy="28" r="1.6" opacity="0.75" />
+                <circle cx="64" cy="72" r="1.4" opacity="0.7" />
+                <circle cx="112" cy="36" r="1.8" opacity="0.85" />
+                <circle cx="28" cy="86" r="1.5" opacity="0.65" />
+                <circle cx="176" cy="88" r="1.6" opacity="0.7" />
+              </g>
+
+              <!-- Colinas nevadas lejanas -->
+              <path
+                d="M0,146 Q58,124 118,144 T200,136 L200,195 L0,195 Z"
+                fill="#bfdbfe"
+                opacity="0.55"
+              />
+
+              <!-- Pinos nevados al fondo -->
+              <g>
+                <!-- Pino izquierdo -->
+                <polygon points="34,114 14,158 54,158" fill="#0f3f24" />
+                <polygon points="34,102 18,136 50,136" fill="#14532d" />
+                <path d="M34,102 L26,118 Q34,122 42,118 Z" fill="#e0f2fe" />
+                <!-- Pino central -->
+                <polygon points="62,126 46,162 78,162" fill="#0b361e" />
+                <polygon points="62,116 50,142 74,142" fill="#14532d" />
+                <!-- Pino derecho -->
+                <polygon points="154,118 134,160 174,160" fill="#0f3f24" />
+                <polygon points="154,106 138,138 170,138" fill="#14532d" />
+                <path d="M154,106 L146,122 Q154,126 162,122 Z" fill="#e0f2fe" />
+              </g>
+
+              <!-- Nieve del primer plano -->
+              <path
+                d="M0,158 Q60,146 125,160 T200,154 L200,195 L0,195 Z"
+                fill="#e0f2fe"
+              />
+              <path
+                d="M0,170 Q95,156 200,172 L200,195 L0,195 Z"
+                fill="#f8fafc"
+              />
+
+              <!-- Copos de nieve cayendo -->
+              <g fill="#ffffff" opacity="0.82">
+                <circle cx="38" cy="112" r="2.2" />
+                <circle cx="88" cy="92" r="1.8" />
+                <circle cx="122" cy="124" r="2.4" />
+                <circle cx="168" cy="108" r="1.7" />
+                <circle cx="22" cy="138" r="1.6" />
+                <circle cx="110" cy="148" r="2" />
+                <circle cx="76" cy="132" r="1.4" />
+              </g>
+
+              <!-- Reflejo suave diagonal en el vidrio -->
+              <polygon
+                points="18,0 56,0 10,195 0,195"
+                fill="#ffffff"
+                opacity="0.06"
+              />
+              <polygon
+                points="118,0 134,0 84,195 68,195"
+                fill="#ffffff"
+                opacity="0.05"
+              />
+
+              <!-- Cruces internas de madera -->
+              <line
+                x1="100"
+                y1="0"
+                x2="100"
+                y2="195"
+                stroke="#4a2818"
+                stroke-width="9"
+              />
+              <line
+                x1="0"
+                y1="102"
+                x2="200"
+                y2="102"
+                stroke="#4a2818"
+                stroke-width="9"
+              />
+              <!-- Brillo sutil en las cruces -->
+              <line
+                x1="98"
+                y1="0"
+                x2="98"
+                y2="195"
+                stroke="#7c4a2d"
+                stroke-width="2"
+                opacity="0.55"
+              />
+              <line
+                x1="0"
+                y1="100"
+                x2="200"
+                y2="100"
+                stroke="#7c4a2d"
+                stroke-width="2"
+                opacity="0.55"
+              />
+              <!-- Nieve acumulada sobre la barra horizontal -->
+              <path
+                d="M0,98 Q26,91 52,98 Q78,92 95,98 Z"
+                fill="#e0f2fe"
+                opacity="0.88"
+              />
+              <path
+                d="M105,98 Q130,92 155,98 Q178,91 200,98 Z"
+                fill="#e0f2fe"
+                opacity="0.88"
+              />
+            </g>
+
+            <!-- Marco exterior de madera con borde -->
+            <path
+              d="M0,195 L0,85 Q0,0 100,0 Q200,0 200,85 L200,195 Z"
+              fill="none"
+              stroke="#4a2818"
+              stroke-width="14"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M0,195 L0,85 Q0,0 100,0 Q200,0 200,85 L200,195 Z"
+              fill="none"
+              stroke="#7c4a2d"
+              stroke-width="2.5"
+              opacity="0.5"
+            />
+
+            <!-- Lucecitas cálidas alrededor del arco superior -->
+            <g filter="url(#intGlow)">
+              <circle class="bulb" cx="12" cy="54" r="3.4" fill="#fde047" />
+              <circle class="bulb" cx="44" cy="14" r="3.4" fill="#fef08a" />
+              <circle class="bulb" cx="100" cy="-2" r="3.8" fill="#fde047" />
+              <circle class="bulb" cx="156" cy="14" r="3.4" fill="#fef08a" />
+              <circle class="bulb" cx="188" cy="54" r="3.4" fill="#fde047" />
+            </g>
+
+            <!-- Alféizar (repisa inferior de la ventana) con nieve -->
+            <rect
+              x="-14"
+              y="191"
+              width="228"
+              height="16"
+              rx="5"
+              fill="#5c331e"
+              stroke="#2a150b"
+              stroke-width="2"
+            />
+            <rect
+              x="-10"
+              y="194"
+              width="220"
+              height="4"
+              rx="2"
+              fill="#8b5a2b"
+              opacity="0.5"
+            />
+            <path
+              d="M-4,191 Q35,183 80,191 Q130,182 175,191 Q190,187 204,191 Z"
+              fill="#f8fafc"
+              opacity="0.92"
+            />
+          </g>
+
+          <!-- 1. Corona / Estrella (mejorada, frondosa y navideña) -->
+          <g class="hotspot" data-msg="wreath" transform="translate(600, 152)">
+            <circle r="64" fill="transparent" />
+
+            <!-- Sombra suave sobre la pared -->
+            <circle cx="0" cy="4" r="52" fill="#29150b" opacity="0.38" />
+
+            <!-- Anillo base de pino oscuro -->
+            <circle r="48" fill="none" stroke="#0f3f24" stroke-width="22" />
+            <!-- Capa media texturizada (ramitas) -->
+            <circle
+              r="48"
+              fill="none"
+              stroke="#14532d"
+              stroke-width="17"
+              stroke-dasharray="9 6"
+            />
+            <!-- Capa clara superior -->
+            <circle
+              r="48"
+              fill="none"
+              stroke="#15803d"
+              stroke-width="11"
+              stroke-dasharray="6 9"
+              stroke-dashoffset="4"
+            />
+            <!-- Toques de luz verde en el follaje -->
+            <circle
+              r="48"
+              fill="none"
+              stroke="#16a34a"
+              stroke-width="5"
+              stroke-dasharray="4 14"
+              stroke-dashoffset="2"
+              opacity="0.7"
+            />
+
+            <!-- Cinta / listón dorado enrollado -->
+            <circle
+              r="48"
+              fill="none"
+              stroke="#facc15"
+              stroke-width="2.5"
+              stroke-dasharray="14 26"
+              opacity="0.7"
+            />
+
+            <!-- Bayas rojas (grupos de 3) alrededor de la corona -->
+            <g fill="#dc2626">
+              <!-- Arriba-izquierda -->
+              <circle cx="-35" cy="-32" r="3.4" />
+              <circle cx="-29" cy="-37" r="3" />
+              <circle cx="-39" cy="-25" r="2.8" />
+              <!-- Arriba-derecha -->
+              <circle cx="35" cy="-32" r="3.4" />
+              <circle cx="29" cy="-37" r="3" />
+              <circle cx="39" cy="-25" r="2.8" />
+              <!-- Abajo-izquierda -->
+              <circle cx="-34" cy="34" r="3.4" />
+              <circle cx="-28" cy="39" r="3" />
+              <circle cx="-39" cy="27" r="2.8" />
+              <!-- Abajo-derecha -->
+              <circle cx="34" cy="34" r="3.4" />
+              <circle cx="28" cy="39" r="3" />
+              <circle cx="39" cy="27" r="2.8" />
+            </g>
+
+            <!-- Bolitas doradas decorativas -->
+            <g>
+              <circle cx="-48" cy="0" r="4.5" fill="#facc15" />
+              <circle cx="-49.5" cy="-1.5" r="1.4" fill="#fef9c3" />
+              <circle cx="48" cy="0" r="4.5" fill="#facc15" />
+              <circle cx="46.5" cy="-1.5" r="1.4" fill="#fef9c3" />
+              <circle cx="0" cy="48" r="4.5" fill="#facc15" />
+              <circle cx="-1.5" cy="46.5" r="1.4" fill="#fef9c3" />
+            </g>
+
+            <!-- Lucecitas cálidas parpadeantes -->
+            <g filter="url(#intGlow)">
+              <circle class="bulb" cx="-22" cy="-42" r="3.2" fill="#fef08a" />
+              <circle class="bulb" cx="22" cy="-42" r="3.2" fill="#fde047" />
+              <circle class="bulb" cx="-45" cy="-15" r="3.2" fill="#fef08a" />
+              <circle class="bulb" cx="45" cy="-15" r="3.2" fill="#fde047" />
+              <circle class="bulb" cx="-44" cy="18" r="3.2" fill="#fde047" />
+              <circle class="bulb" cx="44" cy="18" r="3.2" fill="#fef08a" />
+              <circle class="bulb" cx="-18" cy="44" r="3.2" fill="#fef08a" />
+              <circle class="bulb" cx="18" cy="44" r="3.2" fill="#fde047" />
+            </g>
+
+            <!-- Gran lazo rojo navideño en la parte superior -->
+            <g transform="translate(0, -48)">
+              <!-- Colitas del lazo -->
+              <path
+                d="M-4,4 L-16,28 L-8,26 L0,8 Z"
+                fill="#b91c1c"
+                stroke="#7f1d1d"
+                stroke-width="1"
+              />
+              <path
+                d="M4,4 L16,28 L8,26 L0,8 Z"
+                fill="#b91c1c"
+                stroke="#7f1d1d"
+                stroke-width="1"
+              />
+              <!-- Moño izquierdo -->
+              <path
+                d="M0,0 C-14,-16 -30,-10 -24,2 C-20,9 -8,6 0,0 Z"
+                fill="#dc2626"
+                stroke="#7f1d1d"
+                stroke-width="1.4"
+                stroke-linejoin="round"
+              />
+              <!-- Moño derecho -->
+              <path
+                d="M0,0 C14,-16 30,-10 24,2 C20,9 8,6 0,0 Z"
+                fill="#dc2626"
+                stroke="#7f1d1d"
+                stroke-width="1.4"
+                stroke-linejoin="round"
+              />
+              <!-- Nudo central -->
+              <rect
+                x="-5.5"
+                y="-5"
+                width="11"
+                height="10"
+                rx="4"
+                fill="#ef4444"
+                stroke="#7f1d1d"
+                stroke-width="1.4"
+              />
+            </g>
+
+            <!-- Estrella dorada central (brilla sin moverse) -->
+            <g filter="url(#intGlow)">
+              <polygon
+                class="star-glow"
+                points="0,-24 6.5,-7.5 24,-6.5 10.5,4.5 14.5,22 0,12 -14.5,22 -10.5,4.5 -24,-6.5 -6.5,-7.5"
+                fill="#facc15"
+                stroke="#fff8e1"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              />
+            </g>
+
+            <!-- Anillo indicador del hotspot -->
+            <circle class="hotspot-ring" cx="0" cy="0" r="26" />
+          </g>
+
+          <!-- 2. Chimenea (mejorada con ladrillos, troncos y fuego brillante) -->
+          <g
+            class="hotspot"
+            data-msg="fireplace"
+            transform="translate(450, 250)"
+          >
+            <rect x="-12" y="-38" width="324" height="284" fill="transparent" />
+
+            <!-- Sombra base sobre el piso -->
+            <rect
+              x="4"
+              y="232"
+              width="292"
+              height="14"
+              rx="6"
+              fill="#29150b"
+              opacity="0.45"
+            />
+
+            <!-- Cuerpo principal de ladrillo -->
+            <rect
+              x="10"
+              y="20"
+              width="280"
+              height="218"
+              rx="6"
+              fill="#7c2d12"
+              stroke="#451a03"
+              stroke-width="2"
+            />
+
+            <!-- Patrón sutil de ladrillos para darle textura -->
+            <g fill="#9a3412" opacity="0.55">
+              <rect x="20" y="38" width="38" height="14" rx="2" />
+              <rect x="242" y="38" width="38" height="14" rx="2" />
+              <rect x="16" y="64" width="28" height="14" rx="2" />
+              <rect x="48" y="64" width="28" height="14" rx="2" />
+              <rect x="224" y="64" width="28" height="14" rx="2" />
+              <rect x="256" y="64" width="28" height="14" rx="2" />
+              <rect x="20" y="96" width="42" height="14" rx="2" />
+              <rect x="238" y="96" width="42" height="14" rx="2" />
+              <rect x="16" y="130" width="32" height="14" rx="2" />
+              <rect x="52" y="130" width="22" height="14" rx="2" />
+              <rect x="226" y="130" width="22" height="14" rx="2" />
+              <rect x="252" y="130" width="32" height="14" rx="2" />
+              <rect x="20" y="164" width="44" height="14" rx="2" />
+              <rect x="236" y="164" width="44" height="14" rx="2" />
+              <rect x="16" y="198" width="34" height="14" rx="2" />
+              <rect x="54" y="198" width="20" height="14" rx="2" />
+              <rect x="226" y="198" width="20" height="14" rx="2" />
+              <rect x="250" y="198" width="34" height="14" rx="2" />
+            </g>
+
+            <!-- Base / escalón de piedra inferior -->
+            <rect
+              x="-2"
+              y="224"
+              width="304"
+              height="18"
+              rx="4"
+              fill="#57534e"
+              stroke="#292524"
+              stroke-width="1.8"
+            />
+            <rect
+              x="2"
+              y="226"
+              width="296"
+              height="4"
+              rx="2"
+              fill="#a8a29e"
+              opacity="0.35"
+            />
+
+            <!-- Repisa superior de madera con moldura -->
+            <rect
+              x="0"
+              y="22"
+              width="300"
+              height="8"
+              fill="#2a150b"
+              opacity="0.45"
+            />
+            <rect
+              x="-10"
+              y="0"
+              width="320"
+              height="24"
+              rx="5"
+              fill="#5c331e"
+              stroke="#2a150b"
+              stroke-width="2"
+            />
+            <rect
+              x="-6"
+              y="3"
+              width="312"
+              height="4.5"
+              rx="2"
+              fill="#8b5a2b"
+              opacity="0.45"
+            />
+
+            <!-- Velas sobre la repisa con brillo cálido -->
+            <!-- Vela izquierda -->
+            <g transform="translate(116, -26)">
+              <circle cx="6" cy="-4" r="14" fill="#fbbf24" opacity="0.22" />
+              <rect
+                x="0"
+                y="4"
+                width="12"
+                height="22"
+                rx="2"
+                fill="#fef3c7"
+                stroke="#d97706"
+                stroke-width="0.9"
+              />
+              <path d="M0,6 Q3,12 6,7 Q9,14 12,6" fill="#fffbeb" />
+              <path
+                class="flame-anim"
+                d="M6,-10 C2,-4 2,-1 6,1 C10,-1 10,-4 6,-10 Z"
+                fill="#f97316"
+              />
+              <circle cx="6" cy="-3" r="2.2" fill="#fef08a" />
+            </g>
+            <!-- Vela derecha -->
+            <g transform="translate(174, -20)">
+              <circle cx="6" cy="-4" r="13" fill="#fbbf24" opacity="0.22" />
+              <rect
+                x="0"
+                y="4"
+                width="12"
+                height="16"
+                rx="2"
+                fill="#fef3c7"
+                stroke="#d97706"
+                stroke-width="0.9"
+              />
+              <path d="M0,6 Q4,11 7,6 Q10,12 12,6" fill="#fffbeb" />
+              <path
+                class="flame-anim alt"
+                d="M6,-10 C2,-4 2,-1 6,1 C10,-1 10,-4 6,-10 Z"
+                fill="#f97316"
+              />
+              <circle cx="6" cy="-3" r="2.2" fill="#fef08a" />
+            </g>
+
+            <!-- Calcetines navideños colgando -->
+            <!-- Calcetín rojo (izquierda) -->
+            <g transform="translate(48, 22)">
+              <path
+                d="M6,2 L24,2 L24,42 Q24,52 34,52 L40,52 Q46,52 46,60 Q46,68 38,68 L18,68 Q6,68 6,54 Z"
+                fill="#dc2626"
+                stroke="#7f1d1d"
+                stroke-width="1.6"
+              />
+              <path
+                d="M6,38 Q14,44 24,38"
+                fill="none"
+                stroke="#fef3c7"
+                stroke-width="2"
+                opacity="0.6"
+              />
+              <rect
+                x="3"
+                y="0"
+                width="24"
+                height="10"
+                rx="4"
+                fill="#fffbf2"
+                stroke="#cbd5e1"
+                stroke-width="1"
+              />
+            </g>
+            <!-- Calcetín verde (derecha) -->
+            <g transform="translate(204, 22)">
+              <path
+                d="M40,2 L22,2 L22,42 Q22,52 12,52 L6,52 Q0,52 0,60 Q0,68 8,68 L28,68 Q40,68 40,54 Z"
+                fill="#15803d"
+                stroke="#064e3b"
+                stroke-width="1.6"
+              />
+              <path
+                d="M22,38 Q32,44 40,38"
+                fill="none"
+                stroke="#fde047"
+                stroke-width="2"
+                opacity="0.6"
+              />
+              <rect
+                x="19"
+                y="0"
+                width="24"
+                height="10"
+                rx="4"
+                fill="#fffbf2"
+                stroke="#cbd5e1"
+                stroke-width="1"
+              />
+            </g>
+
+            <!-- Arco interior oscuro de la chimenea -->
+            <path
+              d="M74,224 L74,116 Q150,70 226,116 L226,224 Z"
+              fill="#1a0c06"
+              stroke="#451a03"
+              stroke-width="4"
+            />
+
+            <!-- Resplandor cálido del fuego (fondo del arco) -->
+            <ellipse
+              class="fire-glow"
+              cx="150"
+              cy="186"
+              rx="70"
+              ry="46"
+              fill="#f97316"
+              opacity="0.35"
+            />
+            <ellipse
+              class="fire-glow"
+              cx="150"
+              cy="196"
+              rx="46"
+              ry="28"
+              fill="#fde047"
+              opacity="0.3"
+            />
+
+            <!-- Troncos de madera cruzados -->
+            <g>
+              <rect
+                x="98"
+                y="206"
+                width="104"
+                height="15"
+                rx="6"
+                transform="rotate(-8 150 213)"
+                fill="#451a03"
+                stroke="#29150b"
+                stroke-width="1.4"
+              />
+              <rect
+                x="98"
+                y="206"
+                width="104"
+                height="15"
+                rx="6"
+                transform="rotate(8 150 213)"
+                fill="#5c2d16"
+                stroke="#29150b"
+                stroke-width="1.4"
+              />
+              <ellipse cx="102" cy="219" rx="4" ry="7" fill="#92400e" />
+              <ellipse cx="198" cy="219" rx="4" ry="7" fill="#92400e" />
+            </g>
+
+            <!-- Llamas de fuego en 3 capas con brillo realista -->
+            <g filter="url(#intGlow)">
+              <!-- Capa externa (rojo-naranja) -->
+              <path
+                class="flame-anim"
+                d="M110,210 C102,174 128,150 134,126 C140,142 146,120 154,108 C164,132 168,144 172,134 C184,158 196,178 188,210 Q150,222 110,210 Z"
+                fill="#ea580c"
+              />
+              <!-- Capa media (naranja brillante) -->
+              <path
+                class="flame-anim alt"
+                d="M122,210 C118,180 138,160 144,138 C150,152 154,136 158,128 C166,150 182,174 176,210 Q150,219 122,210 Z"
+                fill="#f97316"
+              />
+              <!-- Núcleo brillante (amarillo fuego) -->
+              <path
+                class="flame-anim"
+                d="M135,210 C133,190 144,174 150,154 C156,174 167,190 165,210 Q150,216 135,210 Z"
+                fill="#fef08a"
+              />
+            </g>
+
+            <!-- Anillo indicador del hotspot -->
+            <circle class="hotspot-ring" cx="150" cy="180" r="24" />
+          </g>
+          <!-- 3. Árbol interior (frondoso, lleno de esferas, guirnaldas y luces) -->
+          <g class="hotspot" data-msg="tree" transform="translate(200, 155)">
+            <rect
+              x="-130"
+              y="-20"
+              width="260"
+              height="390"
+              fill="transparent"
+            />
+
+            <!-- Sombra en el piso y pie de árbol rojo con borde dorado -->
+            <ellipse
+              cx="0"
+              cy="356"
+              rx="108"
+              ry="18"
+              fill="#29150b"
+              opacity="0.4"
+            />
+            <ellipse
+              cx="0"
+              cy="354"
+              rx="76"
+              ry="14"
+              fill="#991b1b"
+              stroke="#fbbf24"
+              stroke-width="2.5"
+            />
+
+            <!-- Tronco de madera -->
+            <rect
+              x="-19"
+              y="302"
+              width="38"
+              height="54"
+              rx="5"
+              fill="#4a2818"
+              stroke="#2a150b"
+              stroke-width="2"
+            />
+            <rect
+              x="-8"
+              y="304"
+              width="8"
+              height="50"
+              fill="#6b3e26"
+              opacity="0.55"
+            />
+
+            <!-- Ramas del árbol (4 capas frondosas con sombras entre cada nivel) -->
+            <!-- Capa inferior -->
+            <path
+              d="M0,130 L-126,310 Q-90,326 -50,310 Q0,330 50,310 Q90,326 126,310 Z"
+              fill="#0f3f24"
+              stroke="#092917"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+            <!-- Sombra bajo la capa 3 -->
+            <path
+              d="M0,98 L-100,248 Q0,270 100,248 Z"
+              fill="#092917"
+              opacity="0.35"
+            />
+
+            <!-- Capa media-baja -->
+            <path
+              d="M0,88 L-104,242 Q-68,256 -32,240 Q0,258 32,240 Q68,256 104,242 Z"
+              fill="#14532d"
+              stroke="#0b361e"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+            <!-- Sombra bajo la capa 2 -->
+            <path
+              d="M0,56 L-78,176 Q0,196 78,176 Z"
+              fill="#0b361e"
+              opacity="0.35"
+            />
+
+            <!-- Capa media-alta -->
+            <path
+              d="M0,48 L-82,172 Q-48,184 -18,170 Q0,185 18,170 Q48,184 82,172 Z"
+              fill="#166534"
+              stroke="#0e4225"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+            <!-- Sombra bajo la punta -->
+            <path
+              d="M0,22 L-54,116 Q0,132 54,116 Z"
+              fill="#0e4225"
+              opacity="0.35"
+            />
+
+            <!-- Capa superior (punta) -->
+            <path
+              d="M0,12 L-56,112 Q-28,122 0,110 Q28,122 56,112 Z"
+              fill="#15803d"
+              stroke="#14532d"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+
+            <!-- Guirnaldas doradas en curva -->
+            <g
+              fill="none"
+              stroke="#fcd34d"
+              stroke-width="3.2"
+              stroke-linecap="round"
+              opacity="0.9"
+            >
+              <path d="M-38,84 Q0,104 38,84" />
+              <path d="M-58,142 Q0,168 58,142" />
+              <path d="M-82,212 Q0,248 82,212" />
+              <path d="M-104,278 Q0,318 104,278" />
+            </g>
+            <!-- Brillo sutil sobre las guirnaldas -->
+            <g
+              fill="none"
+              stroke="#fef9c3"
+              stroke-width="1.2"
+              stroke-dasharray="3 5"
+              stroke-linecap="round"
+              opacity="0.9"
+            >
+              <path d="M-38,84 Q0,104 38,84" />
+              <path d="M-58,142 Q0,168 58,142" />
+              <path d="M-82,212 Q0,248 82,212" />
+              <path d="M-104,278 Q0,318 104,278" />
+            </g>
+
+            <!-- Esferas navideñas con brillo -->
+            <g>
+              <!-- Fila superior -->
+              <circle cx="-18" cy="72" r="6" fill="#dc2626" />
+              <circle cx="-20" cy="70" r="1.8" fill="#fca5a5" />
+              <circle cx="20" cy="80" r="6.5" fill="#facc15" />
+              <circle cx="18" cy="78" r="2" fill="#fef9c3" />
+              <!-- Fila media-alta -->
+              <circle cx="-36" cy="132" r="7.5" fill="#38bdf8" />
+              <circle cx="-38.5" cy="129.5" r="2.2" fill="#e0f2fe" />
+              <circle cx="4" cy="120" r="7" fill="#dc2626" />
+              <circle cx="1.8" cy="118" r="2" fill="#fca5a5" />
+              <circle cx="38" cy="146" r="7" fill="#c084fc" />
+              <circle cx="36" cy="144" r="2" fill="#f3e8ff" />
+              <!-- Fila media-baja -->
+              <circle cx="-54" cy="202" r="8" fill="#facc15" />
+              <circle cx="-56.5" cy="199.5" r="2.3" fill="#fef9c3" />
+              <circle cx="-10" cy="192" r="8.5" fill="#fb7185" />
+              <circle cx="-12.5" cy="189.5" r="2.4" fill="#ffe4e6" />
+              <circle cx="34" cy="208" r="8" fill="#dc2626" />
+              <circle cx="31.5" cy="205.5" r="2.3" fill="#fca5a5" />
+              <circle cx="68" cy="222" r="7.5" fill="#38bdf8" />
+              <circle cx="65.8" cy="219.8" r="2.2" fill="#e0f2fe" />
+              <!-- Fila inferior -->
+              <circle cx="-78" cy="272" r="8.5" fill="#c084fc" />
+              <circle cx="-80.5" cy="269.5" r="2.5" fill="#f3e8ff" />
+              <circle cx="-34" cy="284" r="9" fill="#dc2626" />
+              <circle cx="-37" cy="281" r="2.6" fill="#fca5a5" />
+              <circle cx="14" cy="270" r="8.5" fill="#facc15" />
+              <circle cx="11.5" cy="267.5" r="2.5" fill="#fef9c3" />
+              <circle cx="56" cy="286" r="8.5" fill="#38bdf8" />
+              <circle cx="53.5" cy="283.5" r="2.5" fill="#e0f2fe" />
+              <circle cx="92" cy="276" r="7.5" fill="#fb7185" />
+              <circle cx="90" cy="274" r="2.2" fill="#ffe4e6" />
+            </g>
+
+            <!-- Luces cálidas parpadeantes -->
+            <g filter="url(#intGlow)">
+              <circle class="bulb" cx="0" cy="52" r="4" fill="#fef08a" />
+              <circle class="bulb" cx="-28" cy="96" r="4.2" fill="#fde047" />
+              <circle class="bulb" cx="28" cy="106" r="4" fill="#fef08a" />
+              <circle class="bulb" cx="-48" cy="156" r="4.5" fill="#fde047" />
+              <circle class="bulb" cx="12" cy="152" r="4.2" fill="#fef08a" />
+              <circle class="bulb" cx="56" cy="172" r="4.2" fill="#fde047" />
+              <circle class="bulb" cx="-72" cy="230" r="4.6" fill="#fef08a" />
+              <circle class="bulb" cx="-24" cy="236" r="4.4" fill="#fde047" />
+              <circle class="bulb" cx="24" cy="240" r="4.5" fill="#fef08a" />
+              <circle class="bulb" cx="76" cy="252" r="4.4" fill="#fde047" />
+              <circle class="bulb" cx="-94" cy="296" r="4.8" fill="#fde047" />
+              <circle class="bulb" cx="-48" cy="304" r="4.5" fill="#fef08a" />
+              <circle class="bulb" cx="4" cy="308" r="4.6" fill="#fde047" />
+              <circle class="bulb" cx="52" cy="304" r="4.5" fill="#fef08a" />
+              <circle class="bulb" cx="98" cy="296" r="4.6" fill="#fde047" />
+            </g>
+
+            <!-- Estrella dorada de 5 puntas en la cima -->
+            <polygon
+              class="star-glow"
+              points="0,-24 6.5,-7.5 24,-6.5 10.5,4.5 14.5,22 0,12 -14.5,22 -10.5,4.5 -24,-6.5 -6.5,-7.5"
+              fill="#facc15"
+              stroke="#fff8e1"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+
+            <!-- Anillo indicador del hotspot -->
+            <circle class="hotspot-ring" cx="0" cy="185" r="28" />
+          </g>
+
+          <!-- 4. Caja de regalo (mejorada con moño, sombra y etiqueta) -->
+          <g class="hotspot" data-msg="gift" transform="translate(278, 430)">
+            <rect x="-10" y="-26" width="116" height="122" fill="transparent" />
+
+            <!-- Sombra en el piso -->
+            <ellipse
+              cx="48"
+              cy="89"
+              rx="52"
+              ry="8"
+              fill="#29150b"
+              opacity="0.38"
+            />
+
+            <!-- Moño grande dorado encima de la tapa -->
+            <g transform="translate(48, 8)">
+              <!-- Lazo izquierdo -->
+              <path
+                d="M0,0 C-14,-24 -36,-18 -30,-2 C-26,6 -10,4 0,0 Z"
+                fill="#facc15"
+                stroke="#b45309"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M-6,-2 C-15,-14 -24,-10 -22,-3 C-19,2 -10,1 -6,-2 Z"
+                fill="#ca8a04"
+                opacity="0.55"
+              />
+              <!-- Lazo derecho -->
+              <path
+                d="M0,0 C14,-24 36,-18 30,-2 C26,6 10,4 0,0 Z"
+                fill="#facc15"
+                stroke="#b45309"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M6,-2 C15,-14 24,-10 22,-3 C19,2 10,1 6,-2 Z"
+                fill="#ca8a04"
+                opacity="0.55"
+              />
+              <!-- Nudo central -->
+              <rect
+                x="-8"
+                y="-6"
+                width="16"
+                height="12"
+                rx="5"
+                fill="#fde047"
+                stroke="#b45309"
+                stroke-width="1.6"
+              />
+            </g>
+
+            <!-- Cuerpo de la caja -->
+            <rect
+              x="0"
+              y="18"
+              width="96"
+              height="70"
+              rx="7"
+              fill="#b91c1c"
+              stroke="#7f1d1d"
+              stroke-width="1.8"
+            />
+            <!-- Sombreado sutil en los bordes de la caja -->
+            <rect
+              x="0"
+              y="18"
+              width="96"
+              height="70"
+              rx="7"
+              fill="#dc2626"
+              opacity="0.6"
+            />
+            <!-- Detalle de puntitos suaves (papel de regalo) -->
+            <g fill="#fca5a5" opacity="0.35">
+              <circle cx="14" cy="34" r="2.2" />
+              <circle cx="28" cy="68" r="2.2" />
+              <circle cx="18" cy="76" r="1.8" />
+              <circle cx="72" cy="34" r="2.2" />
+              <circle cx="82" cy="72" r="2.2" />
+              <circle cx="66" cy="66" r="1.8" />
+            </g>
+
+            <!-- Cinta horizontal dorada -->
+            <rect x="0" y="45" width="96" height="14" fill="#f59e0b" />
+            <rect x="0" y="48" width="96" height="8" fill="#fde047" />
+
+            <!-- Cinta vertical dorada -->
+            <rect x="39" y="18" width="18" height="70" fill="#f59e0b" />
+            <rect x="42" y="18" width="12" height="70" fill="#fde047" />
+
+            <!-- Sombra proyectada por la tapa -->
+            <rect
+              x="0"
+              y="21"
+              width="96"
+              height="6"
+              fill="#450a0a"
+              opacity="0.35"
+            />
+
+            <!-- Tapa de la caja -->
+            <rect
+              x="-5"
+              y="5"
+              width="106"
+              height="18"
+              rx="5"
+              fill="#ef4444"
+              stroke="#7f1d1d"
+              stroke-width="1.6"
+            />
+            <!-- Cinta dorada sobre la tapa -->
+            <rect x="39" y="5" width="18" height="18" fill="#f59e0b" />
+            <rect x="42" y="5" width="12" height="18" fill="#fde047" />
+            <!-- Brillo superior de la tapa -->
+            <rect
+              x="-2"
+              y="7"
+              width="36"
+              height="3.5"
+              rx="2"
+              fill="#fca5a5"
+              opacity="0.5"
+            />
+
+            <!-- Colitas del moño cayendo sobre la tapa -->
+            <path
+              d="M44,12 Q34,26 24,36 L31,38 Q39,26 48,14 Z"
+              fill="#facc15"
+              stroke="#b45309"
+              stroke-width="1.2"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M52,12 Q62,26 72,36 L65,38 Q57,26 48,14 Z"
+              fill="#facc15"
+              stroke="#b45309"
+              stroke-width="1.2"
+              stroke-linejoin="round"
+            />
+
+            <!-- Etiqueta navideña colgando -->
+            <g transform="translate(68, 22) rotate(18)">
+              <line
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="9"
+                stroke="#fef3c7"
+                stroke-width="1.2"
+              />
+              <path
+                d="M-7,10 L7,10 L9,26 L-9,26 Z"
+                fill="#fffbf2"
+                stroke="#d97706"
+                stroke-width="1.2"
+              />
+              <circle cx="0" cy="13" r="1.5" fill="#dc2626" />
+              <line
+                x1="-4"
+                y1="18"
+                x2="4"
+                y2="18"
+                stroke="#92400e"
+                stroke-width="1"
+                opacity="0.6"
+              />
+              <line
+                x1="-4"
+                y1="22"
+                x2="3"
+                y2="22"
+                stroke="#92400e"
+                stroke-width="1"
+                opacity="0.6"
+              />
+            </g>
+
+            <!-- Anillo indicador del hotspot -->
+            <circle class="hotspot-ring" cx="48" cy="50" r="22" />
+          </g>
+
+          <!-- Mesa derecha (mejorada con cajón, camino de mesa y relieve) -->
+          <g transform="translate(885, 480)">
+            <!-- Sombra en el piso bajo la mesa -->
+            <ellipse
+              cx="107"
+              cy="96"
+              rx="108"
+              ry="8"
+              fill="#29150b"
+              opacity="0.38"
+            />
+
+            <!-- Patas de madera con borde y barra inferior -->
+            <rect
+              x="20"
+              y="18"
+              width="14"
+              height="78"
+              rx="2"
+              fill="#3a1e11"
+              stroke="#231109"
+              stroke-width="1.4"
+            />
+            <rect
+              x="181"
+              y="18"
+              width="14"
+              height="78"
+              rx="2"
+              fill="#3a1e11"
+              stroke="#231109"
+              stroke-width="1.4"
+            />
+            <!-- Detalle de brillo vertical en las patas -->
+            <rect
+              x="23"
+              y="20"
+              width="3"
+              height="72"
+              fill="#6b3e26"
+              opacity="0.45"
+            />
+            <rect
+              x="184"
+              y="20"
+              width="3"
+              height="72"
+              fill="#6b3e26"
+              opacity="0.45"
+            />
+            <!-- Barra inferior de soporte -->
+            <rect
+              x="34"
+              y="72"
+              width="147"
+              height="8"
+              rx="2"
+              fill="#4a2818"
+              stroke="#231109"
+              stroke-width="1.2"
+            />
+
+            <!-- Faldón / cajón frontal bajo el tablero -->
+            <rect
+              x="14"
+              y="16"
+              width="187"
+              height="22"
+              rx="3"
+              fill="#4a2818"
+              stroke="#231109"
+              stroke-width="1.4"
+            />
+            <!-- Marco del cajón central -->
+            <rect
+              x="52"
+              y="21"
+              width="111"
+              height="12"
+              rx="2"
+              fill="#5c331e"
+              stroke="#2a150b"
+              stroke-width="1"
+            />
+            <!-- Tirador / perilla dorada -->
+            <circle
+              cx="107.5"
+              cy="27"
+              r="3.2"
+              fill="#facc15"
+              stroke="#b45309"
+              stroke-width="1"
+            />
+
+            <!-- Sombra proyectada por el tablero -->
+            <rect
+              x="10"
+              y="16"
+              width="195"
+              height="4"
+              fill="#1a0c06"
+              opacity="0.45"
+            />
+
+            <!-- Tablero superior de madera -->
+            <rect
+              x="0"
+              y="0"
+              width="215"
+              height="18"
+              rx="6"
+              fill="#5c331e"
+              stroke="#2a150b"
+              stroke-width="1.8"
+            />
+            <!-- Brillo suave en el borde superior -->
+            <rect
+              x="4"
+              y="2.5"
+              width="207"
+              height="4"
+              rx="2"
+              fill="#8b5a2b"
+              opacity="0.5"
+            />
+
+            <!-- Camino de mesa navideño rojo con borde dorado -->
+            <rect x="26" y="0" width="163" height="5" rx="2" fill="#991b1b" />
+            <path
+              d="M26,4 L189,4 L193,18 L183,24 L173,18 L163,24 L153,18 L143,24 L133,18 L123,24 L113,18 L103,24 L93,18 L83,24 L73,18 L63,24 L53,18 L43,24 L33,18 L22,18 Z"
+              fill="#b91c1c"
+              stroke="#7f1d1d"
+              stroke-width="1"
+              opacity="0.92"
+            />
+            <line
+              x1="26"
+              y1="15"
+              x2="189"
+              y2="15"
+              stroke="#fde047"
+              stroke-width="1.6"
+              stroke-dasharray="6 4"
+              opacity="0.85"
+            />
+          </g>
+
+          <!-- 5. Chocolate caliente (mejorado con platito, canela, malvaviscos y relieve) -->
+          <g class="hotspot" data-msg="cocoa" transform="translate(912, 428)">
+            <rect x="-10" y="-26" width="96" height="90" fill="transparent" />
+
+            <!-- Sombra sobre la mesa -->
+            <ellipse
+              cx="32"
+              cy="55"
+              rx="34"
+              ry="7"
+              fill="#29150b"
+              opacity="0.38"
+            />
+
+            <!-- Platito base de cerámica crema con borde dorado -->
+            <ellipse
+              cx="32"
+              cy="52"
+              rx="32"
+              ry="7.5"
+              fill="#f8fafc"
+              stroke="#eab308"
+              stroke-width="1.4"
+            />
+            <ellipse
+              cx="32"
+              cy="51.5"
+              rx="22"
+              ry="4.5"
+              fill="#e2e8f0"
+              opacity="0.7"
+            />
+
+            <!-- Vapor animado (3 ondas suaves) -->
+            <g fill="none" stroke="#fffbf2" stroke-linecap="round">
+              <path
+                class="steam-wisp"
+                d="M18,-2 Q12,-14 20,-26"
+                stroke-width="2.8"
+                opacity="0.75"
+              />
+              <path
+                class="steam-wisp"
+                d="M31,-1 Q37,-15 29,-28"
+                stroke-width="2.4"
+                opacity="0.65"
+                style="animation-delay: 0.9s"
+              />
+              <path
+                class="steam-wisp"
+                d="M44,0 Q39,-12 45,-22"
+                stroke-width="2"
+                opacity="0.55"
+                style="animation-delay: 1.6s"
+              />
+            </g>
+
+            <!-- Asa de la taza con profundidad y brillo -->
+            <path
+              d="M54,15 Q74,15 74,30 Q74,45 54,45"
+              fill="none"
+              stroke="#7f1d1d"
+              stroke-width="9"
+              stroke-linecap="round"
+            />
+            <path
+              d="M54,15 Q72,15 72,30 Q72,45 54,45"
+              fill="none"
+              stroke="#b91c1c"
+              stroke-width="5.5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M58,18 Q69,18 69,28"
+              fill="none"
+              stroke="#fca5a5"
+              stroke-width="1.4"
+              stroke-linecap="round"
+              opacity="0.55"
+            />
+
+            <!-- Cuerpo de la taza roja -->
+            <path
+              d="M4,10 L4,38 Q4,52 20,52 L40,52 Q56,52 56,38 L56,10 Z"
+              fill="#dc2626"
+              stroke="#7f1d1d"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            />
+            <!-- Sombra lateral derecha para dar volumen -->
+            <path
+              d="M42,10 L56,10 L56,38 Q56,50 42,52 Z"
+              fill="#991b1b"
+              opacity="0.45"
+            />
+            <!-- Brillo vertical izquierdo de la cerámica -->
+            <rect
+              x="9"
+              y="18"
+              width="5"
+              height="24"
+              rx="2.5"
+              fill="#fca5a5"
+              opacity="0.45"
+            />
+
+            <!-- Detalle navideño: copito/estrella dorada en el frente -->
+            <g
+              transform="translate(30, 34)"
+              stroke="#fef3c7"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              opacity="0.88"
+            >
+              <line x1="0" y1="-7" x2="0" y2="7" />
+              <line x1="-6" y1="-3.5" x2="6" y2="3.5" />
+              <line x1="-6" y1="3.5" x2="6" y2="-3.5" />
+              <circle cx="0" cy="0" r="1.8" fill="#fde047" stroke="none" />
+            </g>
+
+            <!-- Borde superior de la taza -->
+            <ellipse
+              cx="30"
+              cy="10"
+              rx="26"
+              ry="7.5"
+              fill="#f8fafc"
+              stroke="#7f1d1d"
+              stroke-width="1.8"
+            />
+
+            <!-- Chocolate caliente oscuro y espumoso -->
+            <ellipse cx="30" cy="10.5" rx="22" ry="5.5" fill="#451a03" />
+            <ellipse cx="30" cy="10" rx="20" ry="4.5" fill="#5c2d16" />
+
+            <!-- Ramita de canela asomando -->
+            <g transform="translate(42, 4) rotate(28)">
+              <rect
+                x="-2.5"
+                y="-12"
+                width="5"
+                height="17"
+                rx="2"
+                fill="#92400e"
+                stroke="#451a03"
+                stroke-width="1"
+              />
+              <line
+                x1="0"
+                y1="-10"
+                x2="0"
+                y2="2"
+                stroke="#d97706"
+                stroke-width="1"
+                opacity="0.65"
+              />
+            </g>
+
+            <!-- Malvaviscos esponjosos flotando -->
+            <g fill="#fffbf2" stroke="#cbd5e1" stroke-width="0.9">
+              <rect
+                x="14"
+                y="5"
+                width="9"
+                height="7"
+                rx="3"
+                transform="rotate(-12 18.5 8.5)"
+              />
+              <rect
+                x="24"
+                y="6"
+                width="9"
+                height="7"
+                rx="3"
+                transform="rotate(8 28.5 9.5)"
+              />
+              <rect
+                x="33"
+                y="5"
+                width="8"
+                height="6.5"
+                rx="2.8"
+                transform="rotate(-6 37 8.2)"
+              />
+            </g>
+            <!-- Toque sutil de cacao espolvoreado -->
+            <g fill="#78350f" opacity="0.4">
+              <circle cx="19" cy="8" r="0.8" />
+              <circle cx="28" cy="9" r="0.8" />
+              <circle cx="36" cy="8" r="0.7" />
+            </g>
+
+            <!-- Anillo indicador del hotspot -->
+            <circle class="hotspot-ring" cx="30" cy="28" r="22" />
+          </g>
+          <!-- 6. Galletas navideñas y bastón de caramelo (mejorado) -->
+          <g
+            class="hotspot"
+            data-msg="cookies"
+            transform="translate(1004, 444)"
+          >
+            <rect x="-8" y="-22" width="102" height="68" fill="transparent" />
+
+            <!-- Sombra del plato sobre la mesa -->
+            <ellipse
+              cx="42"
+              cy="34"
+              rx="44"
+              ry="9"
+              fill="#29150b"
+              opacity="0.35"
+            />
+
+            <!-- Plato de porcelana con borde dorado y centro sombreado -->
+            <ellipse
+              cx="42"
+              cy="30"
+              rx="43"
+              ry="11"
+              fill="#f8fafc"
+              stroke="#eab308"
+              stroke-width="1.6"
+            />
+            <ellipse
+              cx="42"
+              cy="30"
+              rx="33"
+              ry="7.5"
+              fill="#e2e8f0"
+              opacity="0.65"
+            />
+
+            <!-- Bastón de caramelo rayado con lacito rojo -->
+            <g transform="translate(56, 2) rotate(14)">
+              <!-- Base blanca del bastón -->
+              <path
+                d="M0,26 L0,2 Q0,-12 10,-12 Q18,-12 18,-3"
+                fill="none"
+                stroke="#ffffff"
+                stroke-width="7.5"
+                stroke-linecap="round"
+              />
+              <!-- Rayas rojas -->
+              <path
+                d="M0,26 L0,2 Q0,-12 10,-12 Q18,-12 18,-3"
+                fill="none"
+                stroke="#dc2626"
+                stroke-width="7.5"
+                stroke-linecap="round"
+                stroke-dasharray="5 6"
+              />
+              <!-- Contorno suave para resaltar sobre la pared -->
+              <path
+                d="M0,26 L0,2 Q0,-12 10,-12 Q18,-12 18,-3"
+                fill="none"
+                stroke="#991b1b"
+                stroke-width="0.9"
+                stroke-linecap="round"
+                opacity="0.35"
+              />
+              <!-- Lacito rojo -->
+              <path
+                d="M0,11 L-7,7 L-7,15 Z M0,11 L7,7 L7,15 Z"
+                fill="#dc2626"
+              />
+              <circle cx="0" cy="11" r="2.2" fill="#fca5a5" />
+            </g>
+
+            <!-- Galleta trasera (chispas de chocolate) -->
+            <g transform="translate(36, 17)">
+              <ellipse cx="0" cy="2" rx="13" ry="9" fill="#92400e" />
+              <ellipse cx="0" cy="0" rx="12.5" ry="8.5" fill="#d97706" />
+              <circle cx="-5" cy="-2" r="1.8" fill="#451a03" />
+              <circle cx="3" cy="-3" r="1.6" fill="#451a03" />
+              <circle cx="6" cy="2" r="1.7" fill="#451a03" />
+              <circle cx="-2" cy="4" r="1.5" fill="#451a03" />
+            </g>
+
+            <!-- Galleta de jengibre en forma de estrella con glaseado -->
+            <g transform="translate(18, 20) rotate(-12)">
+              <polygon
+                points="0,-11 3.2,-3.6 11,-3 5.2,2.2 6.8,10 0,5.8 -6.8,10 -5.2,2.2 -11,-3 -3.2,-3.6"
+                fill="#b45309"
+                stroke="#78350f"
+                stroke-width="1"
+              />
+              <polygon
+                points="0,-7.5 2.1,-2.3 7.4,-2 3.5,1.5 4.6,6.8 0,3.9 -4.6,6.8 -3.5,1.5 -7.4,-2 -2.1,-2.3"
+                fill="none"
+                stroke="#fffbf2"
+                stroke-width="1.3"
+                stroke-linejoin="round"
+              />
+              <circle cx="0" cy="0" r="1.6" fill="#dc2626" />
+            </g>
+
+            <!-- Galleta delantera principal (chispas de chocolate) -->
+            <g transform="translate(45, 25)">
+              <ellipse cx="0" cy="2" rx="13.5" ry="8.5" fill="#92400e" />
+              <ellipse cx="0" cy="0" rx="13" ry="8" fill="#f59e0b" />
+              <circle cx="-6" cy="-1" r="1.9" fill="#451a03" />
+              <circle cx="0" cy="-3" r="1.7" fill="#451a03" />
+              <circle cx="6" cy="0" r="1.8" fill="#451a03" />
+              <circle cx="-2" cy="3.5" r="1.6" fill="#451a03" />
+              <circle cx="4" cy="4" r="1.4" fill="#451a03" />
+              <!-- Brillo suave encima -->
+              <ellipse
+                cx="-3"
+                cy="-3"
+                rx="4"
+                ry="1.8"
+                fill="#fef3c7"
+                opacity="0.4"
+              />
+            </g>
+
+            <!-- Anillo indicador del hotspot -->
+            <circle class="hotspot-ring" cx="40" cy="18" r="22" />
+          </g>
+
+          <!-- 7. Logo morado de BTS (cuadro neón mejorado, mismos colores) -->
+          <g
+            class="hotspot bts-neon"
+            data-msg="bts"
+            transform="translate(364, 128)"
+          >
+            <rect x="-44" y="-52" width="88" height="104" fill="transparent" />
+
+            <!-- Sombra proyectada en la pared -->
+            <rect
+              x="-35"
+              y="-40"
+              width="74"
+              height="90"
+              rx="13"
+              fill="#110521"
+              opacity="0.55"
+            />
+
+            <!-- Marco exterior oscuro con borde neón morado -->
+            <rect
+              x="-36"
+              y="-44"
+              width="72"
+              height="88"
+              rx="12"
+              fill="#1e1033"
+              stroke="#c084fc"
+              stroke-width="3"
+            />
+
+            <!-- Fondo interior profundo -->
+            <rect
+              x="-30"
+              y="-38"
+              width="60"
+              height="76"
+              rx="8"
+              fill="#2e1065"
+              opacity="0.95"
+            />
+
+            <!-- Reflejo suave diagonal tipo vidrio -->
+            <polygon
+              points="-26,-38 -4,-38 -30,10 -30,-20"
+              fill="#f3e8ff"
+              opacity="0.06"
+            />
+
+            <!-- Borde fino interior de neón -->
+            <rect
+              x="-30"
+              y="-38"
+              width="60"
+              height="76"
+              rx="8"
+              fill="none"
+              stroke="#d8b4fe"
+              stroke-width="1"
+              opacity="0.45"
+            />
+
+            <!-- Tornillos / soportes en las 4 esquinas -->
+            <g fill="#c084fc" opacity="0.85">
+              <circle cx="-25" cy="-33" r="1.5" />
+              <circle cx="25" cy="-33" r="1.5" />
+              <circle cx="-25" cy="33" r="1.5" />
+              <circle cx="25" cy="33" r="1.5" />
+            </g>
+
+            <!-- Logo de BTS con efecto neón brillante -->
+            <g filter="url(#intGlow)">
+              <!-- Puerta izquierda -->
+              <polygon
+                points="-21,-25 -3.5,-13.5 -3.5,17 -21,23.5"
+                fill="#d8b4fe"
+                stroke="#f3e8ff"
+                stroke-width="1.1"
+                stroke-linejoin="round"
+              />
+              <!-- Puerta derecha -->
+              <polygon
+                points="21,-25 3.5,-13.5 3.5,17 21,23.5"
+                fill="#d8b4fe"
+                stroke="#f3e8ff"
+                stroke-width="1.1"
+                stroke-linejoin="round"
+              />
+              <!-- Texto BTS luminoso -->
+              <text
+                x="0"
+                y="34.5"
+                text-anchor="middle"
+                fill="#f3e8ff"
+                font-size="10.5"
+                font-weight="800"
+                letter-spacing="2.2"
+              >
+                BTS
+              </text>
+            </g>
+
+            <!-- Anillo indicador del hotspot -->
+            <circle class="hotspot-ring" cx="0" cy="0" r="24" />
+          </g>
+
+          <!-- Chimmy BT21 (pose alegre de la imagen, modo navideño) -->
+          <g transform="translate(718, 412)">
+            <!-- Sombra suave en el piso -->
+            <ellipse
+              cx="45"
+              cy="112"
+              rx="28"
+              ry="7"
+              fill="#450a0a"
+              opacity="0.32"
+            />
+
+            <!-- Cuerpo completo (hoodie amarillo con una patita levantada) -->
+            <path
+              d="M34,64 C24,66 20,76 23,86 C14,88 11,98 18,104 C25,109 36,104 42,99 C43,109 49,113 58,111 C66,109 67,99 63,90 C65,78 60,64 48,62 Z"
+              fill="#facc15"
+              stroke="#1c1917"
+              stroke-width="2.4"
+              stroke-linejoin="round"
+            />
+
+            <!-- Cordones rojos del hoodie -->
+            <path
+              d="M41,70 Q40,77 39,81 M45,70 Q47,77 48,81"
+              fill="none"
+              stroke="#dc2626"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <circle cx="39" cy="82" r="2" fill="#dc2626" />
+            <circle cx="48" cy="82" r="2" fill="#dc2626" />
+
+            <!-- Oreja negra izquierda (caída) -->
+            <path
+              d="M17,34 C4,41 -2,58 6,66 C14,72 24,64 25,52 Z"
+              fill="#1c1917"
+              stroke="#1c1917"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+
+            <!-- Cabeza / capucha amarilla inclinada -->
+            <ellipse
+              cx="42"
+              cy="38"
+              rx="29"
+              ry="26"
+              transform="rotate(-10 42 38)"
+              fill="#facc15"
+              stroke="#1c1917"
+              stroke-width="2.4"
+            />
+
+            <!-- Oreja negra derecha (pegada a la capucha) -->
+            <path
+              d="M52,14 C69,16 78,34 73,47 C68,56 57,52 54,40 Z"
+              fill="#1c1917"
+              stroke="#1c1917"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+
+            <!-- Carita blanca -->
+            <ellipse
+              cx="40"
+              cy="41"
+              rx="21"
+              ry="19"
+              transform="rotate(-10 40 41)"
+              fill="#ffffff"
+              stroke="#1c1917"
+              stroke-width="2"
+            />
+
+            <!-- Gorrito de Navidad encima de la capucha -->
+            <path
+              d="M17,24 Q38,-14 68,8 L57,22 Q38,14 17,24 Z"
+              fill="#dc2626"
+              stroke="#1c1917"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+            <rect
+              x="14"
+              y="18"
+              width="48"
+              height="8.5"
+              rx="4.2"
+              transform="rotate(-10 38 22)"
+              fill="#fffbf2"
+              stroke="#1c1917"
+              stroke-width="2"
+            />
+            <circle
+              cx="70"
+              cy="8"
+              r="5.5"
+              fill="#fffbf2"
+              stroke="#1c1917"
+              stroke-width="2"
+            />
+
+            <!-- Ojos, nariz y sonrisa con lengüita -->
+            <circle cx="33" cy="39" r="2.7" fill="#1c1917" />
+            <circle cx="44" cy="37" r="2.7" fill="#1c1917" />
+            <ellipse
+              cx="39"
+              cy="42"
+              rx="2.9"
+              ry="2"
+              transform="rotate(-10 39 42)"
+              fill="#1c1917"
+            />
+            <!-- Boca abierta con lengüita rosada -->
+            <path
+              d="M34,48 Q42,46 47,42"
+              fill="none"
+              stroke="#1c1917"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <path
+              d="M42,46 C44,51 50,51 49,44 Z"
+              fill="#f43f5e"
+              stroke="#1c1917"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+
+            <!-- Manito izquierda levantada (manga amarilla + punta blanca) -->
+            <path
+              d="M27,59 C23,67 24,78 32,79 C40,80 42,69 39,60 Z"
+              fill="#facc15"
+              stroke="#1c1917"
+              stroke-width="2.2"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M26,61 C27,53 38,53 39,60 Z"
+              fill="#ffffff"
+              stroke="#1c1917"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+
+            <!-- Manito derecha levantada (manga amarilla + punta blanca) -->
+            <path
+              d="M47,55 C46,64 51,73 59,72 C66,70 66,59 60,52 Z"
+              fill="#facc15"
+              stroke="#1c1917"
+              stroke-width="2.2"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M47,56 C47,48 57,46 60,52 Z"
+              fill="#ffffff"
+              stroke="#1c1917"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+          </g>
+
+          <!-- 8. Chibi Naruto Uzumaki -->
+          <g class="hotspot" data-msg="naruto" transform="translate(420, 444)">
+            <rect x="0" y="0" width="60" height="112" fill="transparent" />
+            <ellipse
+              cx="28"
+              cy="108"
+              rx="26"
+              ry="7"
+              fill="#450a0a"
+              opacity="0.38"
+            />
+            <rect x="12" y="60" width="32" height="38" rx="8" fill="#f97316" />
+            <rect x="12" y="60" width="32" height="10" rx="4" fill="#1e293b" />
+            <rect
+              x="25"
+              y="60"
+              width="6"
+              height="38"
+              fill="#e2e8f0"
+              opacity="0.7"
+            />
+            <circle cx="28" cy="40" r="21" fill="#fed7aa" />
+            <polygon
+              points="6,36 0,16 14,24 18,4 28,20 38,4 42,24 56,16 50,36"
+              fill="#facc15"
+            />
+            <rect x="8" y="25" width="40" height="9" rx="3" fill="#1e3a8a" />
+            <rect x="18" y="26.5" width="20" height="6" rx="1" fill="#cbd5e1" />
+            <circle cx="20" cy="42" r="2.6" fill="#0284c7" />
+            <circle cx="36" cy="42" r="2.6" fill="#0284c7" />
+            <line
+              x1="11"
+              y1="45"
+              x2="17"
+              y2="45"
+              stroke="#92400e"
+              stroke-width="1.2"
+            />
+            <line
+              x1="11"
+              y1="48"
+              x2="17"
+              y2="48"
+              stroke="#92400e"
+              stroke-width="1.2"
+            />
+            <line
+              x1="39"
+              y1="45"
+              x2="45"
+              y2="45"
+              stroke="#92400e"
+              stroke-width="1.2"
+            />
+            <line
+              x1="39"
+              y1="48"
+              x2="45"
+              y2="48"
+              stroke="#92400e"
+              stroke-width="1.2"
+            />
+            <path
+              d="M23,50 Q28,55 33,50"
+              fill="none"
+              stroke="#92400e"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+            <circle class="hotspot-ring" cx="28" cy="52" r="26" />
+          </g>
+
+          <!-- 9. Pimm — Gatito negro con aureola en su memoria (mejorado) -->
+          <g class="hotspot" data-msg="pimm" transform="translate(565, 492)">
+            <rect x="-8" y="-18" width="84" height="76" fill="transparent" />
+
+            <!-- Sombra suave en el piso -->
+            <ellipse
+              cx="32"
+              cy="49"
+              rx="32"
+              ry="7.5"
+              fill="#29150b"
+              opacity="0.45"
+            />
+
+            <!-- Colita curva y suave -->
+            <path
+              d="M49,39 Q67,35 63,18 Q61,11 56,14"
+              fill="none"
+              stroke="#09090b"
+              stroke-width="6.5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M49,39 Q67,35 63,18"
+              fill="none"
+              stroke="#27272a"
+              stroke-width="2"
+              stroke-linecap="round"
+              opacity="0.55"
+            />
+
+            <!-- Cuerpo acostado (pelaje negro con volumen sutil) -->
+            <ellipse
+              cx="33"
+              cy="37"
+              rx="22"
+              ry="13.5"
+              fill="#18181b"
+              stroke="#09090b"
+              stroke-width="1.5"
+            />
+            <!-- Brillo sutil del pelaje en el lomo -->
+            <path
+              d="M20,30 Q35,23 48,30"
+              fill="none"
+              stroke="#3f3f46"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              opacity="0.45"
+            />
+
+            <!-- Patitas delanteras recogidas -->
+            <ellipse
+              cx="19"
+              cy="45"
+              rx="7.5"
+              ry="4.2"
+              fill="#18181b"
+              stroke="#09090b"
+              stroke-width="1.3"
+            />
+            <ellipse
+              cx="31"
+              cy="46"
+              rx="7"
+              ry="4"
+              fill="#18181b"
+              stroke="#09090b"
+              stroke-width="1.3"
+            />
+            <!-- Pequeñas líneas de los deditos -->
+            <line
+              x1="17"
+              y1="45.5"
+              x2="17"
+              y2="48"
+              stroke="#3f3f46"
+              stroke-width="0.9"
+            />
+            <line
+              x1="21"
+              y1="45.5"
+              x2="21"
+              y2="48"
+              stroke="#3f3f46"
+              stroke-width="0.9"
+            />
+            <line
+              x1="29.5"
+              y1="46.5"
+              x2="29.5"
+              y2="48.8"
+              stroke="#3f3f46"
+              stroke-width="0.9"
+            />
+            <line
+              x1="33"
+              y1="46.5"
+              x2="33"
+              y2="48.8"
+              stroke="#3f3f46"
+              stroke-width="0.9"
+            />
+
+            <!-- Orejitas puntiagudas con interior rosado -->
+            <g>
+              <!-- Oreja izquierda -->
+              <polygon
+                points="12,20 9,2 22,12"
+                fill="#18181b"
+                stroke="#09090b"
+                stroke-width="1.3"
+                stroke-linejoin="round"
+              />
+              <polygon
+                points="13,17 11.5,6.5 19.5,12.5"
+                fill="#fda4af"
+                opacity="0.48"
+              />
+              <!-- Oreja derecha -->
+              <polygon
+                points="36,20 39,2 26,12"
+                fill="#18181b"
+                stroke="#09090b"
+                stroke-width="1.3"
+                stroke-linejoin="round"
+              />
+              <polygon
+                points="35,17 36.5,6.5 28.5,12.5"
+                fill="#fda4af"
+                opacity="0.48"
+              />
+            </g>
+
+            <!-- Cabeza redondita -->
+            <circle
+              cx="24"
+              cy="24"
+              r="14.5"
+              fill="#18181b"
+              stroke="#09090b"
+              stroke-width="1.5"
+            />
+            <!-- Brillo suave en la cabecita -->
+            <path
+              d="M15,15 Q24,10 33,15"
+              fill="none"
+              stroke="#3f3f46"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              opacity="0.45"
+            />
+
+            <!-- Aureola dorada luminosa (flotando sobre su cabecita) -->
+            <g filter="url(#intGlow)">
+              <ellipse
+                class="pimm-halo"
+                cx="24"
+                cy="-3"
+                rx="13.5"
+                ry="3.8"
+                fill="none"
+                stroke="#facc15"
+                stroke-width="2.6"
+              />
+              <ellipse
+                class="pimm-halo"
+                cx="24"
+                cy="-3"
+                rx="13.5"
+                ry="3.8"
+                fill="none"
+                stroke="#fef9c3"
+                stroke-width="1"
+              />
+            </g>
+
+            <!-- Ojos dorados tiernos con brillo -->
+            <circle cx="18.5" cy="23.5" r="2.8" fill="#fde047" />
+            <circle cx="29.5" cy="23.5" r="2.8" fill="#fde047" />
+            <!-- Pupilas y destellos -->
+            <ellipse cx="18.5" cy="23.7" rx="1.1" ry="1.8" fill="#09090b" />
+            <ellipse cx="29.5" cy="23.7" rx="1.1" ry="1.8" fill="#09090b" />
+            <circle cx="17.7" cy="22.5" r="0.9" fill="#ffffff" />
+            <circle cx="28.7" cy="22.5" r="0.9" fill="#ffffff" />
+
+            <!-- Naricita rosada y boquita dulce -->
+            <polygon points="22.5,26.8 25.5,26.8 24,28.8" fill="#fda4af" />
+            <path
+              d="M20.5,29.5 Q22.5,31.5 24,29.3 Q25.5,31.5 27.5,29.5"
+              fill="none"
+              stroke="#71717a"
+              stroke-width="1.1"
+              stroke-linecap="round"
+            />
+
+            <!-- Bigotes finos -->
+            <g
+              stroke="#52525b"
+              stroke-width="0.9"
+              stroke-linecap="round"
+              opacity="0.8"
+            >
+              <line x1="13" y1="26" x2="6" y2="24.5" />
+              <line x1="13" y1="28" x2="5.5" y2="28.5" />
+              <line x1="35" y1="26" x2="42" y2="24.5" />
+              <line x1="35" y1="28" x2="42.5" y2="28.5" />
+            </g>
+
+            <!-- Anillo indicador del hotspot -->
+            <circle class="hotspot-ring" cx="28" cy="26" r="22" />
+          </g>
+          <!-- 10. Gatita Tigresa (plomo oscuro con rayas negras, mejorada) -->
+          <g class="hotspot" data-msg="tigreso" transform="translate(115, 486)">
+            <rect x="-8" y="-10" width="84" height="68" fill="transparent" />
+
+            <!-- Sombra suave en el piso -->
+            <ellipse
+              cx="32"
+              cy="47"
+              rx="30"
+              ry="7.5"
+              fill="#450a0a"
+              opacity="0.38"
+            />
+
+            <!-- Colita curva con rayitas negras -->
+            <path
+              d="M49,38 Q67,34 62,16 Q60,9 55,12"
+              fill="none"
+              stroke="#27272a"
+              stroke-width="6.5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M49,38 Q67,34 62,16 Q60,9 55,12"
+              fill="none"
+              stroke="#09090b"
+              stroke-width="6.5"
+              stroke-linecap="round"
+              stroke-dasharray="2 7"
+            />
+
+            <!-- Cuerpo acostado (plomo oscuro) -->
+            <ellipse
+              cx="33"
+              cy="35"
+              rx="21.5"
+              ry="13.5"
+              fill="#3f3f46"
+              stroke="#18181b"
+              stroke-width="1.4"
+            />
+            <!-- Brillo sutil del pelaje en el lomo -->
+            <path
+              d="M20,28 Q35,21 48,28"
+              fill="none"
+              stroke="#71717a"
+              stroke-width="2"
+              stroke-linecap="round"
+              opacity="0.45"
+            />
+            <!-- Rayas negras de tigresa en el cuerpo -->
+            <g
+              fill="none"
+              stroke="#09090b"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            >
+              <path d="M27,23 Q31,30 27,37" />
+              <path d="M36,22 Q40,30 36,38" />
+              <path d="M44,25 Q47,31 44,37" />
+            </g>
+
+            <!-- Patitas delanteras recogidas (plomo claro) -->
+            <ellipse
+              cx="18"
+              cy="44"
+              rx="6.8"
+              ry="4.2"
+              fill="#71717a"
+              stroke="#27272a"
+              stroke-width="1.2"
+            />
+            <ellipse
+              cx="30"
+              cy="44.5"
+              rx="6.5"
+              ry="4"
+              fill="#71717a"
+              stroke="#27272a"
+              stroke-width="1.2"
+            />
+            <!-- Pequeñas líneas de los deditos -->
+            <g stroke="#27272a" stroke-width="0.9" stroke-linecap="round">
+              <line x1="16" y1="44.5" x2="16" y2="47" />
+              <line x1="20" y1="44.5" x2="20" y2="47" />
+              <line x1="28" y1="45" x2="28" y2="47.5" />
+              <line x1="32" y1="45" x2="32" y2="47.5" />
+            </g>
+
+            <!-- Orejitas puntiagudas con interior rosado -->
+            <g>
+              <!-- Oreja izquierda -->
+              <polygon
+                points="12,20 9,3 22,12"
+                fill="#3f3f46"
+                stroke="#18181b"
+                stroke-width="1.3"
+                stroke-linejoin="round"
+              />
+              <polygon
+                points="13.5,17.5 11.5,7.5 19.5,13"
+                fill="#fda4af"
+                opacity="0.72"
+              />
+              <!-- Oreja derecha -->
+              <polygon
+                points="36,20 39,3 26,12"
+                fill="#3f3f46"
+                stroke="#18181b"
+                stroke-width="1.3"
+                stroke-linejoin="round"
+              />
+              <polygon
+                points="34.5,17.5 36.5,7.5 28.5,13"
+                fill="#fda4af"
+                opacity="0.72"
+              />
+            </g>
+
+            <!-- Cabeza redondita (plomo oscuro) -->
+            <circle
+              cx="24"
+              cy="23"
+              r="14.2"
+              fill="#3f3f46"
+              stroke="#18181b"
+              stroke-width="1.4"
+            />
+            <!-- Rayitas de tigresa en la frente y mejillas -->
+            <g stroke="#09090b" stroke-width="1.8" stroke-linecap="round">
+              <path d="M20,12 L21,17" />
+              <path d="M24,10.5 L24,16" />
+              <path d="M28,12 L27,17" />
+              <line x1="12" y1="22" x2="15" y2="23" stroke-width="1.4" />
+              <line x1="36" y1="22" x2="33" y2="23" stroke-width="1.4" />
+            </g>
+
+            <!-- Ojitos tiernos con brillo -->
+            <circle cx="18.5" cy="23" r="2.6" fill="#09090b" />
+            <circle cx="29.5" cy="23" r="2.6" fill="#09090b" />
+            <circle cx="17.7" cy="22" r="0.9" fill="#ffffff" />
+            <circle cx="28.7" cy="22" r="0.9" fill="#ffffff" />
+
+            <!-- Naricita rosada y boquita dulce -->
+            <polygon points="22.4,26 25.6,26 24,28.2" fill="#fb7185" />
+            <path
+              d="M20.5,29.5 Q22.5,31.5 24,29.2 Q25.5,31.5 27.5,29.5"
+              fill="none"
+              stroke="#09090b"
+              stroke-width="1.2"
+              stroke-linecap="round"
+            />
+
+            <!-- Bigotes finos -->
+            <g
+              stroke="#09090b"
+              stroke-width="0.9"
+              stroke-linecap="round"
+              opacity="0.65"
+            >
+              <line x1="12.5" y1="25.5" x2="5.5" y2="24" />
+              <line x1="12.5" y1="27.5" x2="5" y2="28" />
+              <line x1="35.5" y1="25.5" x2="42.5" y2="24" />
+              <line x1="35.5" y1="27.5" x2="43" y2="28" />
+            </g>
+
+            <!-- Anillo indicador del hotspot -->
+            <circle class="hotspot-ring" cx="28" cy="28" r="22" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Modal que muestra cada mensaje secreto -->
+    <div
+      id="message-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="modal-box">
+        <div id="modal-emoji" class="modal-emoji">🎁</div>
+        <h3 id="modal-title" class="modal-title">Título</h3>
+        <p id="modal-text" class="modal-text">Mensaje</p>
+        <button id="modal-close-btn" type="button" class="btn-primary">
+          💛 Cerrar
+        </button>
+      </div>
+    </div>
+
+    <!-- Lógica JavaScript separada -->
+    <script src="app.js"></script>
+  </body>
+</html>
