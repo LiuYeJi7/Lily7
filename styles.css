@@ -1040,3 +1040,68 @@ select,
 @media (orientation: landscape) {
   .swipe-hint { display: none; }
 }
+
+/* =========================================================
+   NIEVE ÚNICA, DISEÑO DE LA CASA Y COLORES NAVIDEÑOS
+   ========================================================= */
+#snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 45;
+}
+.cottage-svg { filter: none; }
+.app-shell { padding-bottom: 80px; }
+
+/* Escenarios y música a la izquierda, casa a la derecha */
+.main-grid { grid-template-columns: 320px 1fr; }
+.sidebar { gap: 14px; }
+.top-bar {
+  flex-direction: column;
+  align-items: stretch;
+  padding: 16px;
+}
+.scenario-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.scen-btn { padding: 9px 6px; }
+
+/* Paneles rojo y verde con borde dorado y cinta de bastón de caramelo */
+.top-bar.glass-panel,
+.music-card.glass-panel {
+  border: 2px solid var(--gold);
+  background:
+    repeating-linear-gradient(45deg, #dc2626 0 10px, #fff7ed 10px 20px)
+      top / 100% 8px no-repeat,
+    linear-gradient(165deg, rgba(127, 29, 29, 0.95), rgba(20, 83, 45, 0.95));
+  padding-top: 20px;
+}
+.scen-btn,
+.btn-ghost,
+.track-item {
+  background: rgba(6, 46, 25, 0.75);
+  border-color: rgba(251, 191, 36, 0.45);
+}
+.scen-btn:hover,
+.btn-ghost:hover,
+.track-item:hover { background: rgba(153, 27, 27, 0.85); }
+.scen-btn.active { background: linear-gradient(135deg, #fde68a, #f59e0b); }
+.track-item.active { background: linear-gradient(135deg, #b91c1c, #7f1d1d); }
+
+@media (min-width: 901px) {
+  .sidebar { order: -1; }
+}
+@media (max-width: 900px) {
+  .main-grid { grid-template-columns: 1fr; }
+}
+
+/* El trineo cruza el cielo */
+.sleigh-fly { animation: sleighFly 18s linear -7s infinite; }
+@keyframes sleighFly {
+  from { transform: translate(-460px, 20px); }
+  50% { transform: translate(500px, -15px); }
+  to { transform: translate(1620px, 10px); }
+}
