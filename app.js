@@ -338,12 +338,19 @@
   const discovered = new Set();
 
   // Abrir, cerrar y reiniciar el interior de la casa
+  const interiorScroll = document.getElementById("interior-scroll");
+  function openInterior() {
+    interiorModal.classList.remove("hidden");
+    // En celular empieza mirando el centro de la sala
+    interiorScroll.scrollLeft =
+      (interiorScroll.scrollWidth - interiorScroll.clientWidth) / 2;
+  }
   document
     .getElementById("open-interior-btn")
-    .addEventListener("click", () => interiorModal.classList.remove("hidden"));
+    .addEventListener("click", openInterior);
   document
     .getElementById("knock-door-svg")
-    .addEventListener("click", () => interiorModal.classList.remove("hidden"));
+    .addEventListener("click", openInterior);
   document
     .getElementById("close-interior-btn")
     .addEventListener("click", () => interiorModal.classList.add("hidden"));
@@ -411,12 +418,15 @@
 
   // Ajusta todos los canvas al tamaño de la ventana
   function resizeAll() {
+    // En el celular la barra del navegador cambia solo el alto: no reiniciar la nieve
+    const sameWidth = w === window.innerWidth;
     w = window.innerWidth;
     h = window.innerHeight;
     [bgCanvas, snowCanvas, confCanvas, spCanvas].forEach((c) => {
       c.width = w;
       c.height = h;
     });
+    if (sameWidth) return;
     stars = Array.from({ length: 110 }, () => ({
       x: Math.random() * w,
       y: Math.random() * h * 0.72,
@@ -486,15 +496,22 @@
   });
 
   // Bucle principal de animación (60 FPS)
-  function animate() {
-    tick++;
+  let lastTime = null;
+  function animate(now) {
+    // dt = 1 equivale a un cuadro a 60 FPS; así la velocidad es igual en todos los equipos
+    const dt =
+      lastTime === null || now === undefined
+        ? 1
+        : Math.min((now - lastTime) / (1000 / 60), 4);
+    if (now !== undefined) lastTime = now;
+    tick += dt;
     bgCtx.clearRect(0, 0, w, h);
 
     // Escenario activo: chispas de chimenea o estrellas/aurora/nieve
     if (activeScene === "scene-fireplace") {
       embers.forEach((e) => {
-        e.y += e.vy;
-        e.life -= 0.008;
+        e.y += e.vy * dt;
+        e.life -= 0.008 * dt;
         if (e.life <= 0) {
           e.y = h * 0.85;
           e.x = w * 0.5 + (Math.random() - 0.5) * 320;
@@ -529,8 +546,8 @@
         bgCtx.fill();
       }
       bgSnow.forEach((f) => {
-        f.y += f.vy;
-        f.x += f.vx;
+        f.y += f.vy * dt;
+        f.x += f.vx * dt;
         if (f.y > h) {
           f.y = -4;
           f.x = Math.random() * w;
@@ -555,8 +572,8 @@
       sCtx.fill();
 
       loginFlakes.forEach((f) => {
-        f.y += f.vy;
-        f.x += f.vx + Math.sin(f.y * 0.015) * 0.22;
+        f.y += f.vy * dt;
+        f.x += (f.vx + Math.sin(f.y * 0.015) * 0.22) * dt;
         if (f.x > w) f.x = 0;
         if (f.x < 0) f.x = w;
         const col = Math.max(
@@ -583,10 +600,10 @@
     if (confetti.length > 0) {
       confCtx.clearRect(0, 0, w, h);
       confetti.forEach((c) => {
-        c.vy += 0.2;
-        c.x += c.vx;
-        c.y += c.vy;
-        c.life -= 0.01;
+        c.vy += 0.2 * dt;
+        c.x += c.vx * dt;
+        c.y += c.vy * dt;
+        c.life -= 0.01 * dt;
         if (c.life <= 0) return;
         confCtx.globalAlpha = c.life;
         confCtx.fillStyle = c.c;
@@ -600,9 +617,9 @@
     if (sparkles.length > 0) {
       spCtx.clearRect(0, 0, w, h);
       sparkles.forEach((p) => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.life -= 0.028;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.life -= 0.028 * dt;
         if (p.life <= 0) return;
         spCtx.globalAlpha = p.life;
         spCtx.fillStyle = p.c;
@@ -619,9 +636,8 @@
 
   // Inicialización al cargar la página
   window.addEventListener("resize", resizeAll);
-  window.addEventListener("load", () => {
-    resizeAll();
-    renderInitialTree();
-    animate();
-  });
+  // El script está al final del <body>: arranca ya, sin esperar a que todo cargue
+  resizeAll();
+  renderInitialTree();
+  requestAnimationFrame(animate);
 })();
