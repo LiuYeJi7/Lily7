@@ -282,38 +282,38 @@
   const MESSAGES = {
     wreath: {
       emoji: "⭐",
-      title: "Estrellita de Buenos Deseos",
-      text: "Cuando necesites fuerza, recuerda que siempre hay una estrella guiándote. ¡Chimmy siempre cree en ti! Y yo también creo en ti, hermanita.",
+      title: "Estrella de Buenos Deseos",
+      text: "Cuando necesites fuerza, recuerda que siempre hay una estrella guiándote. ¡Chimmy siempre cree en ti!",
     },
     fireplace: {
       emoji: "🔥",
       title: "Calorcito en el Corazón",
-      text: " Ya terminamos el año y hemos pasado de todo entre tú y yo, momentos buenos y difíciles, pero seguimos juntas. Aquí siempre tienes un lugar calientito para descansar conmigo.",
+      text: "Siempre hay un lugar cálido para descansar, respirar hondo y agradecer todo lo hermoso que lograste este año.",
     },
     tree: {
       emoji: "🎄",
-      title: "Nuestro Arbolito",
-      text: "Espero que estos últimos días de este año podamos disfrutarlos las dos, tranquilas. Y el año que viene seguir con lo mismo: seguir haciendo planes para nosotras y apoyarnos mutuamente."",
+      title: "El Árbol de la Esperanza",
+      text: "Cada pequeña cosa bonita que haces ilumina la vida de quienes te rodean. ¡Nunca dejes de brillar!",
     },
     gift: {
       emoji: "🎁",
       title: "El Mejor Regalo",
-      text: " El mejor regalo es seguir compartiendo momentos juntas. Gracias por estar conmigo en todo, Lily. Podemos superar muchas cosas más si estamos las dos. ",
+      text: "El regalo más bonito debajo del árbol eres tú, tu sonrisa y toda la alegría que compartes cada día.",
     },
     cocoa: {
       emoji: "☕",
-      title: "Chocolate para Ti",
-      text: "  Hemos pasado por nuestros gatitos, juntas. En lo bueno y en lo triste estuvimos las dos. Gracias por no dejarme sola en todo eso.",
+      title: "Chocolate Caliente para Ti",
+      text: "Tómate un respiro hoy. Disfruta las cosas simples, abrígate bonito y siente mucha paz esta Navidad.",
     },
     cookies: {
       emoji: "🍪",
       title: "Dulces Deseos",
-      text: "Debemos seguir así, juntas, cuidándonos. Que el otro año nos traiga más momentos dulces, más risas y más tiempo para nosotras.",
+      text: "Que el nuevo año llegue lleno de risas sinceras, sueños cumplidos, buena salud y momentos muy dulces.",
     },
     bts: {
       emoji: "💜",
-      title: "Borahae — Te quiero",
-      text: "Como BTS nos enseñó, el morado es el último color del arcoíris: significa confiar Como dijo BTS Life Goes On. Y gracias a ellos aprendimos a seguir nuestros sueños hasta poder conseguirlos. Si tenemos algo en mente, vamos por eso. Borahae",
+      title: "Borahae — Te quiero en morado",
+      text: "Como BTS nos enseñó, el morado es el último color del arcoíris: significa confiar y quererse por muchísimo tiempo. ¡Siempre estaré aquí para ti!",
     },
     naruto: {
       emoji: "🍥",
@@ -323,12 +323,12 @@
     pimm: {
       emoji: "🐾",
       title: "En honor a Pimm ✨",
-      text: " Sé que Pimm no está con nosotras y nos gustaría tenerla en esta Navidad. La extrañamos mucho. Pero podemos estar tranquilas porque ella ya no está sufriendo y está feliz. Siempre va a estar en nuestros corazones.",
+      text: "Pimm siempre vivirá como una estrellita suave y fiel en nuestros corazones. Gracias por tanto amor; ahora descansa en paz cuidándote desde el cielo.",
     },
     tigreso: {
       emoji: "🐯",
-      title: "Malesa",
-      text: " Yo creo que Male siempre nos hace renegar, ya está lista para el otro año esperando su comida y pensando en que quiere comer para sus gustos jaja. Pero hay que cuidarla también porque nos quiere mucho, y nosotras también la queremos aunque nos haga renegar.",
+      title: "El Travieso Gatito Tigreso",
+      text: "Con su colita alegre y su mirada curiosa, Tigreso te recuerda disfrutar cada juego, cada abrazo y las pequeñas locuras que nos hacen sonreír.",
     },
   };
 
